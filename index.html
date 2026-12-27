@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TutorPT — Apoio ao tutor de português</title>
+  <meta name="description" content="Materiais, explicações simples e dicas práticas para tutores e professores de português para estrangeiros.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TutorPT, início">
+      <span class="brand-mark">PT</span>
+      <span><strong>TutorPT</strong><small>apoio ao tutor de português</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#aula">Aula de hoje</a>
+      <a href="#metodo">Método</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Para tutores e professores · português para estrangeiros</p>
+        <h1>Explique o português do dia a dia sem travar.</h1>
+        <p class="lead">Cartões prontos para a aula: a regra em linguagem simples, um roteiro curto em inglês para você falar, exemplos reais, o erro mais comum do aluno e uma prática de 2 minutos.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#biblioteca">Buscar um tema</a>
+          <button class="button" id="randomTopic" type="button">Tema surpresa para aquecer</button>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Exemplo rápido">
+        <span class="tag">Exemplo · A1</span>
+        <h2>muito × muita</h2>
+        <p><strong>Regra de bolso:</strong> antes de um nome, <em>muito</em> concorda com ele. Depois de um verbo, não muda.</p>
+        <ul>
+          <li><strong>muito</strong> dinheiro · <strong>muita</strong> gente</li>
+          <li><strong>muitos</strong> amigos · <strong>muitas</strong> aulas</li>
+          <li>Eu gosto <strong>muito</strong>. · Ela trabalha <strong>muito</strong>.</li>
+        </ul>
+        <button class="text-button" data-open-topic="muito-muita" type="button">Abrir o cartão completo →</button>
+      </aside>
+    </section>
+
+    <section id="biblioteca" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Biblioteca</p>
+          <h2>Temas que os alunos sempre perguntam</h2>
+        </div>
+        <p id="resultCount" class="muted" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="search">
+          <span>Buscar</span>
+          <input id="searchInput" type="search" placeholder="Ex.: muito, ser e estar, por e para, saudade…" autocomplete="off">
+        </label>
+        <label>
+          <span>Categoria</span>
+          <select id="categoryFilter">
+            <option value="">Todas</option>
+          </select>
+        </label>
+        <label>
+          <span>Nível</span>
+          <select id="levelFilter">
+            <option value="">Todos</option>
+            <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
+          </select>
+        </label>
+        <label class="check">
+          <input id="favoritesOnly" type="checkbox">
+          <span>Só favoritos</span>
+        </label>
+      </div>
+
+      <div id="cards" class="cards"></div>
+      <p id="emptyState" class="empty" hidden>Nenhum tema encontrado. Tente outra palavra — por exemplo, “verbo”, “preposição” ou “conversa”.</p>
+    </section>
+
+    <section id="aula" class="section split">
+      <div>
+        <p class="eyebrow">Antes da aula</p>
+        <h2>Aula de hoje em 5 minutos</h2>
+        <p class="muted">Um roteiro simples para não começar do zero, principalmente com aluno novo ou aula de conversação.</p>
+        <ol class="steps">
+          <li><strong>Aquecimento (3 min):</strong> “Como foi seu dia? O que você fez ontem?”</li>
+          <li><strong>Um tema só (10 min):</strong> escolha um cartão e explique com 3 exemplos da vida do aluno.</li>
+          <li><strong>Prática guiada (10 min):</strong> o aluno cria frases sobre ele, não frases de livro.</li>
+          <li><strong>Conversa livre (15 min):</strong> corrija só o tema do dia e anote os outros erros.</li>
+          <li><strong>Fechamento (2 min):</strong> 3 frases novas + 1 tarefa curta e possível.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Checklist do tutor</h3>
+        <div id="checklist"></div>
+        <button class="button small" id="resetChecklist" type="button">Limpar checklist</button>
+      </div>
+    </section>
+
+    <section id="metodo" class="section">
+      <p class="eyebrow">Método TutorPT</p>
+      <h2>Como cada cartão foi pensado</h2>
+      <div class="method-grid">
+        <article><h3>1. Regra de bolso</h3><p>Uma frase que o aluno consegue repetir. A gramática completa vem depois, se ele pedir.</p></article>
+        <article><h3>2. Roteiro do tutor</h3><p>O que falar em inglês, em 20–30 segundos, sem virar uma palestra de gramática.</p></article>
+        <article><h3>3. Vida real</h3><p>Exemplos de trabalho, comida, família, viagem e conversa — o português que ele vai usar.</p></article>
+        <article><h3>4. Erro previsto</h3><p>O erro típico já vem no cartão, com a correção gentil pronta.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>TutorPT</strong> · feito por tutores, para tutores. Materiais originais para uso em aula; confira sempre o nível e o objetivo de cada aluno.</p>
+  </footer>
+
+  <dialog id="topicDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <div>
+        <p id="dialogMeta" class="eyebrow"></p>
+        <h2 id="dialogTitle"></h2>
+      </div>
+      <button class="icon-button" id="closeDialog" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div id="dialogBody"></div>
+    <div class="dialog-actions">
+      <button class="button" id="copyScript" type="button">Copiar roteiro em inglês</button>
+      <button class="button" id="copyHandout" type="button">Copiar folha do aluno</button>
+      <button class="button primary" id="printHandout" type="button">Imprimir / salvar PDF</button>
+    </div>
+    <p id="copyFeedback" class="muted" aria-live="polite"></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
