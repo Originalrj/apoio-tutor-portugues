@@ -17,6 +17,7 @@
       <a href="#trilhas">Trilhas</a>
       <a href="#tempos">Tempos verbais</a>
       <a href="#biblioteca">Biblioteca</a>
+      <a href="#alunos">Alunos</a>
       <a href="#aula">Aula de hoje</a>
       <a href="#metodo">Método</a>
     </nav>
@@ -117,6 +118,97 @@
 
       <div id="cards" class="cards"></div>
       <p id="emptyState" class="empty" hidden>Nenhum tema encontrado. Tente outra palavra — por exemplo, “verbo”, “preposição” ou “conversa”.</p>
+    </section>
+
+    <section id="alunos" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Ficha do aluno</p>
+          <h2>Seus alunos, sem perder o fio da aula</h2>
+          <p class="muted">Nível, objetivo, trilha, erros recorrentes, temas trabalhados e histórico de aulas — para você abrir a ficha antes da aula e saber exatamente onde parou.</p>
+        </div>
+      </div>
+      <p class="privacy-note"><strong>Privacidade:</strong> as fichas ficam salvas só neste navegador, neste aparelho. Nada é enviado para servidor. Use <em>Exportar backup</em> para guardar uma cópia ou passar para outro aparelho, e evite registrar dados sensíveis do aluno.</p>
+
+      <div class="students-layout">
+        <aside class="panel students-list-panel">
+          <h3>Alunos</h3>
+          <label class="search">
+            <span>Buscar aluno</span>
+            <input id="studentSearch" type="search" placeholder="Nome, país ou objetivo…" autocomplete="off">
+          </label>
+          <div id="studentsList" class="students-list"></div>
+          <div class="stack-actions">
+            <button class="button primary small" id="newStudent" type="button">+ Novo aluno</button>
+            <button class="button small" id="exampleStudent" type="button">Criar aluno de exemplo</button>
+            <button class="button small" id="exportStudents" type="button">Exportar backup (JSON)</button>
+            <label class="button small file-button">
+              Importar backup
+              <input id="importStudents" type="file" accept="application/json,.json" hidden>
+            </label>
+          </div>
+          <p id="studentsFeedback" class="muted" aria-live="polite"></p>
+        </aside>
+
+        <div class="panel student-editor" id="studentEditor">
+          <div class="section-head">
+            <h3 id="studentEditorTitle">Ficha do aluno</h3>
+            <span id="studentSavedAt" class="muted"></span>
+          </div>
+
+          <div class="form-grid">
+            <label><span>Nome *</span><input id="studentName" type="text" placeholder="Ex.: Maria Silva"></label>
+            <label><span>País / cidade</span><input id="studentPlace" type="text" placeholder="Ex.: Estados Unidos, Nova York"></label>
+            <label><span>Língua materna</span><input id="studentLanguage" type="text" placeholder="Ex.: inglês"></label>
+            <label><span>Nível</span>
+              <select id="studentLevel">
+                <option value="">Não avaliado</option>
+                <option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option>
+              </select>
+            </label>
+            <label><span>Objetivo principal</span><input id="studentGoal" type="text" placeholder="Ex.: viajar ao Brasil em julho"></label>
+            <label><span>Trilha associada</span><select id="studentTrail"></select></label>
+            <label><span>Frequência / horário</span><input id="studentSchedule" type="text" placeholder="Ex.: ter e qui, 19h (horário dele)"></label>
+            <label><span>Início das aulas</span><input id="studentStart" type="date"></label>
+            <label class="wide"><span>Interesses (para puxar conversa)</span><input id="studentInterests" type="text" placeholder="Ex.: futebol, culinária, música brasileira, família no Rio"></label>
+            <label class="wide"><span>Pontos fortes</span><textarea id="studentStrengths" rows="2" placeholder="Ex.: entende bem quando falo devagar; vocabulário de viagem bom"></textarea></label>
+            <label class="wide"><span>Dificuldades e erros recorrentes</span><textarea id="studentDifficulties" rows="3" placeholder="Ex.: mistura ser/estar; usa “muito” para tudo; pronúncia do ão"></textarea></label>
+            <label class="wide"><span>Plano da próxima aula</span><textarea id="studentNextPlan" rows="2" placeholder="Ex.: revisar passado com história do fim de semana + cartão por × para"></textarea></label>
+            <label class="wide"><span>Tarefa combinada</span><input id="studentHomework" type="text" placeholder="Ex.: escrever 8 frases sobre ontem"></label>
+            <label class="wide"><span>Observações</span><textarea id="studentNotes" rows="2" placeholder="Ex.: prefere pouca gramática e muita conversa; aula de 50 min"></textarea></label>
+          </div>
+
+          <div class="editor-actions">
+            <button class="button primary" id="saveStudent" type="button">Salvar ficha</button>
+            <button class="button" id="copyStudentSummary" type="button">Copiar resumo</button>
+            <button class="button danger" id="deleteStudent" type="button">Excluir aluno</button>
+          </div>
+
+          <div id="studentTrailProgress" class="student-block"></div>
+
+          <div class="student-block">
+            <h4>Temas já trabalhados</h4>
+            <div class="inline-form">
+              <select id="studentTopicSelect" aria-label="Escolher tema trabalhado"></select>
+              <button class="button small" id="addStudentTopic" type="button">Marcar como trabalhado</button>
+            </div>
+            <div id="studentTopics" class="chips"></div>
+          </div>
+
+          <div class="student-block">
+            <h4>Registrar aula</h4>
+            <div class="form-grid">
+              <label><span>Data</span><input id="lessonDate" type="date"></label>
+              <label><span>Tema principal</span><select id="lessonTopic"></select></label>
+              <label class="wide"><span>O que foi bem</span><textarea id="lessonGood" rows="2" placeholder="Ex.: contou o fim de semana no passado com pouca ajuda"></textarea></label>
+              <label class="wide"><span>Erros para retomar</span><textarea id="lessonErrors" rows="2" placeholder="Ex.: “eu foi” em vez de “eu fui”; esquecer o de em gostar de"></textarea></label>
+              <label class="wide"><span>Tarefa deixada</span><input id="lessonHomework" type="text" placeholder="Ex.: gravar áudio de 1 minuto sobre amanhã"></label>
+            </div>
+            <button class="button small" id="addLesson" type="button">Adicionar ao histórico</button>
+            <div id="lessonsList" class="lessons-list"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="aula" class="section split">

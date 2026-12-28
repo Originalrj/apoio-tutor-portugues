@@ -7,6 +7,7 @@ Plataforma de auxílio para tutores e professores de português para estrangeiro
 - **43 cartões** pesquisáveis de temas que os alunos sempre perguntam (muito × muita, ser × estar, por × para, saudade, jeito, né, restaurante, médico, pronúncia etc.)
 - **8 trilhas por objetivo do aluno** (começando do zero, viagem ao Brasil, conversação, tempos verbais, morar no Brasil, trabalho, família brasileira e gramática que trava), cada uma com 8 aulas em ordem, progresso marcável e plano copiável
 - **Tempos verbais em linha do tempo** (passado, presente, futuro, gentileza/hipótese) com tabela comparativa de falar, comer, partir, ser, ter, ir e fazer
+- **Ficha do aluno**: vários alunos, nível, objetivo, trilha associada com progresso por aluno, interesses, pontos fortes, erros recorrentes, temas trabalhados, plano da próxima aula, histórico de aulas, resumo copiável e backup exportável/importável em JSON. Os dados ficam só no navegador do tutor (localStorage), sem servidor
 - Cada cartão traz:
   - por que o aluno trava;
   - regra de bolso em linguagem simples;

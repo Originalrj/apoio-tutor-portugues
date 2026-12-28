@@ -116,6 +116,51 @@ dialog::backdrop { background: rgba(8, 44, 34, .55); backdrop-filter: blur(3px);
 .examples td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .examples td:first-child { font-weight: 700; width: 52%; }
 .stats { margin-top: 1.1rem; font-weight: 750; color: var(--green-dark); }
+.privacy-note {
+  padding: .9rem 1.1rem; border-radius: 14px; background: #fff9e6;
+  border: 1px solid #ead9a0; color: #5c4a12;
+}
+.students-layout { display: grid; grid-template-columns: 320px 1fr; gap: 1rem; align-items: start; margin-top: 1rem; }
+.students-list-panel { position: sticky; top: 84px; }
+.students-list { display: grid; gap: .55rem; margin: .9rem 0; }
+.student-item {
+  text-align: left; width: 100%; cursor: pointer; font: inherit;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem;
+}
+.student-item:hover { border-color: var(--green); }
+.student-item.selected { background: var(--soft); border-color: var(--green); box-shadow: inset 4px 0 0 var(--green); }
+.student-item strong { display: block; }
+.student-item small { color: var(--muted); display: block; margin-top: .15rem; }
+.stack-actions { display: grid; gap: .55rem; }
+.file-button { text-align: center; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin-top: .8rem; }
+.form-grid label > span, .students-list-panel label > span {
+  display: block; margin-bottom: .3rem; font-size: .82rem; font-weight: 750; color: var(--muted);
+}
+.form-grid .wide { grid-column: 1 / -1; }
+.form-grid input, .form-grid select, .form-grid textarea,
+.students-list-panel input[type="search"], .inline-form select {
+  width: 100%; border: 1px solid var(--line); border-radius: 12px;
+  padding: .68rem .8rem; font: inherit; background: #fff; color: var(--ink);
+}
+.form-grid textarea { resize: vertical; }
+.editor-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.1rem 0 .4rem; }
+.button.danger { border-color: #b3261e; color: #b3261e; }
+.student-block { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.2rem; }
+.student-block h4 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.inline-form { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+.chip {
+  display: inline-flex; gap: .4rem; align-items: center;
+  background: var(--soft); color: var(--green-dark); border-radius: 999px;
+  padding: .3rem .45rem .3rem .75rem; font-size: .88rem; font-weight: 650;
+}
+.chip button { border: 0; background: #fff; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; line-height: 1; }
+.lessons-list { display: grid; gap: .7rem; margin-top: .9rem; }
+.lesson-entry { border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; background: var(--bg); }
+.lesson-entry p { margin: .3rem 0; }
+.lesson-entry .lesson-head { display: flex; justify-content: space-between; gap: .8rem; align-items: start; }
+.mini-button { border: 0; background: none; color: #b3261e; cursor: pointer; font: inherit; font-weight: 700; padding: 0; }
 .trails { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.2rem; }
 .trail {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -156,10 +201,12 @@ dialog::backdrop { background: rgba(8, 44, 34, .55); backdrop-filter: blur(3px);
   .method-grid, .trails { grid-template-columns: repeat(2, 1fr); }
   .timeline { grid-template-columns: repeat(2, 1fr); }
   .toolbar { grid-template-columns: 1fr 1fr; }
+  .students-layout { grid-template-columns: 1fr; }
+  .students-list-panel { position: static; }
   nav { display: none; }
 }
 @media (max-width: 560px) {
-  .cards, .method-grid, .toolbar, .trails, .timeline { grid-template-columns: 1fr; }
+  .cards, .method-grid, .toolbar, .trails, .timeline, .form-grid, .inline-form { grid-template-columns: 1fr; }
   .hero-card { transform: none; }
   dialog { padding: 1.1rem; }
 }

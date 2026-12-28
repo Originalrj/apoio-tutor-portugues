@@ -690,6 +690,8 @@ const state = {
   favorites: new Set(JSON.parse(localStorage.getItem("tutorpt-favorites") || "[]")),
   checked: new Set(JSON.parse(localStorage.getItem("tutorpt-checklist") || "[]")),
   trailDone: new Set(JSON.parse(localStorage.getItem("tutorpt-trail-progress") || "[]")),
+  students: JSON.parse(localStorage.getItem("tutorpt-students") || "[]"),
+  selectedStudentId: localStorage.getItem("tutorpt-selected-student") || "",
   current: null
 };
 
@@ -785,7 +787,7 @@ function topicById(id) {
 
 function renderStats() {
   $("#heroStats").textContent =
-    `${TOPICS.length} cartões de temas · ${TRAILS.length} trilhas por objetivo · tempos verbais em linha do tempo`;
+    `${TOPICS.length} cartões de temas · ${TRAILS.length} trilhas por objetivo · tempos verbais · ficha do aluno`;
 }
 
 function renderTrails() {
@@ -850,6 +852,219 @@ function renderVerbs() {
     </tbody>`;
 }
 
+function newStudentId() {
+  return `aluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function blankStudent() {
+  return {
+    id: newStudentId(), name: "", place: "", language: "", level: "", goal: "",
+    trailId: "", schedule: "", startDate: "", interests: "", strengths: "",
+    difficulties: "", nextPlan: "", homework: "", notes: "",
+    doneTopics: [], lessons: [], updatedAt: ""
+  };
+}
+
+function selectedStudent() {
+  return state.students.find((student) => student.id === state.selectedStudentId) || null;
+}
+
+function saveStudents() {
+  localStorage.setItem("tutorpt-students", JSON.stringify(state.students));
+  localStorage.setItem("tutorpt-selected-student", state.selectedStudentId || "");
+}
+
+function studentFeedback(message) {
+  $("#studentsFeedback").textContent = message;
+}
+
+function populateStudentSelects() {
+  const trailSelect = $("#studentTrail");
+  if (trailSelect && !trailSelect.options.length) {
+    trailSelect.innerHTML = `<option value="">Sem trilha definida</option>` +
+      TRAILS.map((trail) => `<option value="${trail.id}">${escapeHtml(trail.title)} (${escapeHtml(trail.level)})</option>`).join("");
+  }
+  const topicOptions = TOPICS
+    .map((topic) => `<option value="${topic.id}">${escapeHtml(topic.title)} · ${escapeHtml(topic.level)}</option>`)
+    .join("");
+  const topicSelect = $("#studentTopicSelect");
+  if (topicSelect && !topicSelect.options.length) topicSelect.innerHTML = topicOptions;
+  const lessonTopic = $("#lessonTopic");
+  if (lessonTopic && !lessonTopic.options.length) {
+    lessonTopic.innerHTML = `<option value="">Conversa / tema livre</option>` + topicOptions;
+  }
+}
+
+function renderStudentsList() {
+  const query = ($("#studentSearch").value || "").trim().toLowerCase();
+  const visible = state.students.filter((student) => {
+    const haystack = `${student.name} ${student.place} ${student.goal} ${student.level}`.toLowerCase();
+    return !query || haystack.includes(query);
+  });
+  $("#studentsList").innerHTML = visible.length
+    ? visible.map((student) => {
+        const trail = TRAILS.find((item) => item.id === student.trailId);
+        const details = [student.level, student.place, trail ? trail.title : student.goal]
+          .filter(Boolean).join(" · ");
+        return `
+          <button class="student-item ${student.id === state.selectedStudentId ? "selected" : ""}"
+            type="button" data-select-student="${student.id}">
+            <strong>${escapeHtml(student.name || "Aluno sem nome")}</strong>
+            <small>${escapeHtml(details || "Ficha em branco")}</small>
+            <small>${student.lessons.length} aula(s) registrada(s) · ${student.doneTopics.length} tema(s) trabalhado(s)</small>
+          </button>`;
+      }).join("")
+    : `<p class="muted">Nenhum aluno ainda. Toque em “+ Novo aluno” ou crie o aluno de exemplo para ver como a ficha funciona.</p>`;
+}
+
+function fillStudentForm(student) {
+  const data = student || blankStudent();
+  $("#studentEditorTitle").textContent = student && student.name ? `Ficha de ${student.name}` : "Ficha do aluno";
+  $("#studentSavedAt").textContent = student && student.updatedAt
+    ? `Salvo em ${new Date(student.updatedAt).toLocaleString("pt-BR")}` : "";
+  $("#studentName").value = data.name || "";
+  $("#studentPlace").value = data.place || "";
+  $("#studentLanguage").value = data.language || "";
+  $("#studentLevel").value = data.level || "";
+  $("#studentGoal").value = data.goal || "";
+  $("#studentTrail").value = data.trailId || "";
+  $("#studentSchedule").value = data.schedule || "";
+  $("#studentStart").value = data.startDate || "";
+  $("#studentInterests").value = data.interests || "";
+  $("#studentStrengths").value = data.strengths || "";
+  $("#studentDifficulties").value = data.difficulties || "";
+  $("#studentNextPlan").value = data.nextPlan || "";
+  $("#studentHomework").value = data.homework || "";
+  $("#studentNotes").value = data.notes || "";
+  if (!$("#lessonDate").value) $("#lessonDate").value = new Date().toISOString().slice(0, 10);
+  renderStudentTrailProgress(student);
+  renderStudentTopics(student);
+  renderLessons(student);
+}
+
+function renderStudentTrailProgress(student) {
+  const box = $("#studentTrailProgress");
+  if (!student || !student.trailId) {
+    box.innerHTML = `<h4>Progresso na trilha</h4><p class="muted">Escolha uma trilha na ficha e salve para acompanhar as aulas aqui, aluno por aluno.</p>`;
+    return;
+  }
+  const trail = TRAILS.find((item) => item.id === student.trailId);
+  if (!trail) { box.innerHTML = ""; return; }
+  const doneCount = trail.steps.filter(([topicId]) => student.doneTopics.includes(topicId)).length;
+  box.innerHTML = `
+    <h4>Progresso na trilha: ${escapeHtml(trail.title)} (${doneCount}/${trail.steps.length})</h4>
+    <ol class="trail-steps">
+      ${trail.steps.map(([topicId, focus], index) => {
+        const topic = topicById(topicId);
+        const done = student.doneTopics.includes(topicId);
+        return `
+          <li class="${done ? "done" : ""}">
+            <input type="checkbox" data-student-trail-step="${topicId}" ${done ? "checked" : ""}
+              aria-label="Marcar ${escapeHtml(topic ? topic.title : topicId)} como trabalhado com este aluno">
+            <span class="step-text">
+              <button class="text-button" type="button" data-open-topic="${topicId}">${index + 1}. ${escapeHtml(topic ? topic.title : topicId)}</button>
+              <small>${escapeHtml(focus)}</small>
+            </span>
+          </li>`;
+      }).join("")}
+    </ol>`;
+}
+
+function renderStudentTopics(student) {
+  const topics = student ? student.doneTopics : [];
+  $("#studentTopics").innerHTML = topics.length
+    ? topics.map((topicId) => {
+        const topic = topicById(topicId);
+        return `<span class="chip">${escapeHtml(topic ? topic.title : topicId)}
+          <button type="button" data-remove-student-topic="${topicId}" aria-label="Remover tema">×</button></span>`;
+      }).join("")
+    : `<span class="muted">Nenhum tema marcado ainda.</span>`;
+}
+
+function renderLessons(student) {
+  const lessons = student ? [...student.lessons].reverse() : [];
+  $("#lessonsList").innerHTML = lessons.length
+    ? lessons.map((lesson) => {
+        const topic = topicById(lesson.topicId);
+        const date = lesson.date
+          ? new Date(`${lesson.date}T12:00:00`).toLocaleDateString("pt-BR") : "Sem data";
+        return `
+          <article class="lesson-entry">
+            <div class="lesson-head">
+              <strong>${escapeHtml(date)}${topic ? ` · ${escapeHtml(topic.title)}` : ""}</strong>
+              <button class="mini-button" type="button" data-delete-lesson="${lesson.id}">Excluir</button>
+            </div>
+            ${lesson.good ? `<p><strong>Foi bem:</strong> ${escapeHtml(lesson.good)}</p>` : ""}
+            ${lesson.errors ? `<p><strong>Retomar:</strong> ${escapeHtml(lesson.errors)}</p>` : ""}
+            ${lesson.homework ? `<p><strong>Tarefa:</strong> ${escapeHtml(lesson.homework)}</p>` : ""}
+          </article>`;
+      }).join("")
+    : `<p class="muted">Nenhuma aula registrada para este aluno ainda.</p>`;
+}
+
+function renderStudents() {
+  populateStudentSelects();
+  renderStudentsList();
+  fillStudentForm(selectedStudent());
+}
+
+function readStudentForm(existing) {
+  return {
+    ...(existing || blankStudent()),
+    name: $("#studentName").value.trim(),
+    place: $("#studentPlace").value.trim(),
+    language: $("#studentLanguage").value.trim(),
+    level: $("#studentLevel").value,
+    goal: $("#studentGoal").value.trim(),
+    trailId: $("#studentTrail").value,
+    schedule: $("#studentSchedule").value.trim(),
+    startDate: $("#studentStart").value,
+    interests: $("#studentInterests").value.trim(),
+    strengths: $("#studentStrengths").value.trim(),
+    difficulties: $("#studentDifficulties").value.trim(),
+    nextPlan: $("#studentNextPlan").value.trim(),
+    homework: $("#studentHomework").value.trim(),
+    notes: $("#studentNotes").value.trim(),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function upsertStudent(student) {
+  const index = state.students.findIndex((item) => item.id === student.id);
+  if (index >= 0) state.students[index] = student;
+  else state.students.push(student);
+  state.selectedStudentId = student.id;
+  saveStudents();
+  renderStudents();
+  return student;
+}
+
+function studentSummary(student) {
+  const trail = TRAILS.find((item) => item.id === student.trailId);
+  const topics = student.doneTopics
+    .map((topicId) => { const topic = topicById(topicId); return topic ? topic.title : topicId; })
+    .join("; ");
+  const lastLesson = student.lessons[student.lessons.length - 1];
+  const lines = [
+    `Aluno: ${student.name}`,
+    student.level ? `Nível: ${student.level}` : "",
+    student.place ? `País/cidade: ${student.place}` : "",
+    student.language ? `Língua materna: ${student.language}` : "",
+    student.goal ? `Objetivo: ${student.goal}` : "",
+    trail ? `Trilha: ${trail.title}` : "",
+    student.schedule ? `Frequência/horário: ${student.schedule}` : "",
+    student.interests ? `Interesses: ${student.interests}` : "",
+    student.strengths ? `Pontos fortes: ${student.strengths}` : "",
+    student.difficulties ? `Dificuldades/erros recorrentes: ${student.difficulties}` : "",
+    topics ? `Temas trabalhados: ${topics}` : "",
+    lastLesson ? `Última aula (${lastLesson.date}): ${[lastLesson.good, lastLesson.errors].filter(Boolean).join(" | ")}` : "",
+    student.nextPlan ? `Próxima aula: ${student.nextPlan}` : "",
+    student.homework ? `Tarefa combinada: ${student.homework}` : "",
+    student.notes ? `Observações: ${student.notes}` : ""
+  ].filter(Boolean);
+  return lines.join("\n");
+}
+
 function renderChecklist() {
   $("#checklist").innerHTML = CHECKLIST.map((item, index) => `
     <label class="check-item">
@@ -868,6 +1083,36 @@ document.addEventListener("click", (event) => {
     state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
     saveFavorites();
     renderCards();
+  }
+
+  const selectStudentButton = event.target.closest("[data-select-student]");
+  if (selectStudentButton) {
+    state.selectedStudentId = selectStudentButton.dataset.selectStudent;
+    saveStudents();
+    renderStudents();
+    studentFeedback("");
+  }
+
+  const removeTopicButton = event.target.closest("[data-remove-student-topic]");
+  if (removeTopicButton) {
+    const student = selectedStudent();
+    if (student) {
+      student.doneTopics = student.doneTopics.filter((id) => id !== removeTopicButton.dataset.removeStudentTopic);
+      student.updatedAt = new Date().toISOString();
+      saveStudents();
+      renderStudents();
+    }
+  }
+
+  const deleteLessonButton = event.target.closest("[data-delete-lesson]");
+  if (deleteLessonButton) {
+    const student = selectedStudent();
+    if (student && confirm("Excluir este registro de aula?")) {
+      student.lessons = student.lessons.filter((lesson) => lesson.id !== deleteLessonButton.dataset.deleteLesson);
+      student.updatedAt = new Date().toISOString();
+      saveStudents();
+      renderStudents();
+    }
   }
 
   const copyTrailButton = event.target.closest("[data-copy-trail]");
@@ -890,6 +1135,20 @@ document.addEventListener("change", (event) => {
     renderTrails();
   }
   if (event.target.id === "verbSelect") renderVerbs();
+
+  const studentStep = event.target.closest("[data-student-trail-step]");
+  if (studentStep) {
+    const student = selectedStudent();
+    if (student) {
+      const topicId = studentStep.dataset.studentTrailStep;
+      student.doneTopics = studentStep.checked
+        ? [...new Set([...student.doneTopics, topicId])]
+        : student.doneTopics.filter((id) => id !== topicId);
+      student.updatedAt = new Date().toISOString();
+      saveStudents();
+      renderStudents();
+    }
+  }
 });
 
 ["searchInput", "categoryFilter", "levelFilter", "favoritesOnly"].forEach((id) => {
@@ -919,9 +1178,163 @@ $("#resetChecklist").addEventListener("click", () => {
   renderChecklist();
 });
 
+$("#studentSearch").addEventListener("input", renderStudentsList);
+
+$("#newStudent").addEventListener("click", () => {
+  state.selectedStudentId = "";
+  saveStudents();
+  renderStudents();
+  $("#studentName").focus();
+  studentFeedback("Ficha nova em branco. Preencha pelo menos o nome e toque em Salvar ficha.");
+});
+
+$("#exampleStudent").addEventListener("click", () => {
+  const example = {
+    ...blankStudent(),
+    name: "Exemplo — Maria (apague depois)",
+    place: "Estados Unidos, Miami",
+    language: "inglês",
+    level: "A2",
+    goal: "Viajar ao Brasil e conversar com a família do marido",
+    trailId: "viagem-brasil",
+    schedule: "Ter e qui, 19h (horário dela)",
+    interests: "Culinária, praia, música brasileira",
+    strengths: "Entende bem quando falo devagar; vocabulário de comida bom",
+    difficulties: "Mistura ser/estar; usa “muito” para tudo; pronúncia do ão",
+    nextPlan: "Restaurante: pedir, perguntar e pagar + revisão de muito × muita",
+    homework: "Escrever o pedido ideal num restaurante brasileiro",
+    notes: "Prefere muita conversa e pouca gramática solta",
+    doneTopics: ["cumprimentos", "viagem-hotel"],
+    lessons: [{
+      id: newStudentId(), date: new Date().toISOString().slice(0, 10),
+      topicId: "viagem-hotel",
+      good: "Fez o check-in simulado quase sem ajuda",
+      errors: "“Eu tenho uma reserva em nome de eu” — retomar para mim / em meu nome",
+      homework: "Montar o roteiro da viagem em 8 frases"
+    }],
+    updatedAt: new Date().toISOString()
+  };
+  upsertStudent(example);
+  studentFeedback("Aluno de exemplo criado. Use como modelo e exclua quando quiser.");
+});
+
+$("#saveStudent").addEventListener("click", () => {
+  const student = readStudentForm(selectedStudent());
+  if (!student.name) {
+    studentFeedback("Dê um nome ao aluno antes de salvar a ficha.");
+    $("#studentName").focus();
+    return;
+  }
+  upsertStudent(student);
+  studentFeedback(`Ficha de ${student.name} salva neste navegador.`);
+});
+
+$("#deleteStudent").addEventListener("click", () => {
+  const student = selectedStudent();
+  if (!student) { studentFeedback("Selecione um aluno salvo para excluir."); return; }
+  if (!confirm(`Excluir a ficha de ${student.name} e todo o histórico dela neste navegador?`)) return;
+  state.students = state.students.filter((item) => item.id !== student.id);
+  state.selectedStudentId = state.students[0] ? state.students[0].id : "";
+  saveStudents();
+  renderStudents();
+  studentFeedback("Ficha excluída deste navegador.");
+});
+
+$("#copyStudentSummary").addEventListener("click", async () => {
+  const student = selectedStudent();
+  if (!student) { studentFeedback("Salve ou selecione um aluno antes de copiar o resumo."); return; }
+  try {
+    await navigator.clipboard.writeText(studentSummary(student));
+    studentFeedback("Resumo copiado. Cole nas suas notas da aula.");
+  } catch {
+    studentFeedback("Não consegui copiar automaticamente neste navegador.");
+  }
+});
+
+$("#addStudentTopic").addEventListener("click", () => {
+  const student = selectedStudent();
+  if (!student) { studentFeedback("Salve a ficha primeiro, depois marque os temas trabalhados."); return; }
+  const topicId = $("#studentTopicSelect").value;
+  if (topicId && !student.doneTopics.includes(topicId)) student.doneTopics.push(topicId);
+  student.updatedAt = new Date().toISOString();
+  saveStudents();
+  renderStudents();
+});
+
+$("#addLesson").addEventListener("click", () => {
+  const student = selectedStudent();
+  if (!student) { studentFeedback("Salve a ficha primeiro, depois registre as aulas."); return; }
+  const lesson = {
+    id: newStudentId(),
+    date: $("#lessonDate").value || new Date().toISOString().slice(0, 10),
+    topicId: $("#lessonTopic").value,
+    good: $("#lessonGood").value.trim(),
+    errors: $("#lessonErrors").value.trim(),
+    homework: $("#lessonHomework").value.trim()
+  };
+  student.lessons.push(lesson);
+  if (lesson.topicId && !student.doneTopics.includes(lesson.topicId)) {
+    student.doneTopics.push(lesson.topicId);
+  }
+  if (lesson.homework) student.homework = lesson.homework;
+  student.updatedAt = new Date().toISOString();
+  saveStudents();
+  renderStudents();
+  $("#lessonGood").value = "";
+  $("#lessonErrors").value = "";
+  $("#lessonHomework").value = "";
+  studentFeedback(`Aula registrada no histórico de ${student.name}.`);
+});
+
+$("#exportStudents").addEventListener("click", () => {
+  if (!state.students.length) { studentFeedback("Nenhum aluno para exportar ainda."); return; }
+  const blob = new Blob(
+    [JSON.stringify({ app: "TutorPT", exportedAt: new Date().toISOString(), students: state.students }, null, 2)],
+    { type: "application/json" }
+  );
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "tutorpt-alunos-backup.json";
+  link.click();
+  URL.revokeObjectURL(url);
+  studentFeedback("Backup exportado. Guarde o arquivo num lugar seguro.");
+});
+
+$("#importStudents").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const imported = Array.isArray(data) ? data : data.students;
+    if (!Array.isArray(imported)) throw new Error("formato inválido");
+    const clean = imported
+      .filter((student) => student && typeof student.name === "string" && student.name.trim())
+      .map((student) => ({
+        ...blankStudent(), ...student,
+        id: student.id || newStudentId(),
+        doneTopics: Array.isArray(student.doneTopics) ? student.doneTopics : [],
+        lessons: Array.isArray(student.lessons) ? student.lessons : []
+      }));
+    if (!clean.length) throw new Error("nenhum aluno válido");
+    const byId = new Map(state.students.map((student) => [student.id, student]));
+    clean.forEach((student) => byId.set(student.id, student));
+    state.students = [...byId.values()];
+    state.selectedStudentId = clean[0].id;
+    saveStudents();
+    renderStudents();
+    studentFeedback(`${clean.length} ficha(s) importada(s) para este navegador.`);
+  } catch {
+    studentFeedback("Não consegui importar: confira se o arquivo é um backup do TutorPT.");
+  } finally {
+    event.target.value = "";
+  }
+});
+
 populateCategories();
 renderStats();
 renderTrails();
 renderVerbs();
+renderStudents();
 renderCards();
 renderChecklist();
