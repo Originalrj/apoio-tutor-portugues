@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TutorPT — Apoio ao tutor de português</title>
   <meta name="description" content="Materiais, explicações simples e dicas práticas para tutores e professores de português para estrangeiros.">
-  <link rel="stylesheet" href="styles.css?v=20261228-alunos">
+  <link rel="stylesheet" href="styles.css?v=20261228-exercicios">
 </head>
 <body>
   <header class="topbar">
@@ -17,6 +17,7 @@
       <a href="#trilhas">Trilhas</a>
       <a href="#tempos">Tempos verbais</a>
       <a href="#biblioteca">Biblioteca</a>
+      <a href="#exercicios">Exercícios</a>
       <a href="#alunos">Alunos</a>
       <a href="#aula">Aula de hoje</a>
       <a href="#metodo">Método</a>
@@ -118,6 +119,30 @@
 
       <div id="cards" class="cards"></div>
       <p id="emptyState" class="empty" hidden>Nenhum tema encontrado. Tente outra palavra — por exemplo, “verbo”, “preposição” ou “conversa”.</p>
+    </section>
+
+    <section id="exercicios" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Exercícios interativos</p>
+          <h2>Praticar na hora, com correção imediata</h2>
+          <p class="muted">Para usar no fim da aula ou mandar o link para o aluno treinar sozinho: escolher a opção certa ou completar a frase, com explicação curta a cada resposta. Os erros ficam salvos neste navegador para revisar depois.</p>
+        </div>
+      </div>
+
+      <div class="panel exercise-panel">
+        <div class="exercise-controls">
+          <label>
+            <span>Tema do quiz</span>
+            <select id="exerciseTopic"></select>
+          </label>
+          <button class="button primary" id="startTopicQuiz" type="button">Começar quiz do tema</button>
+          <button class="button" id="startMixedQuiz" type="button">Desafio misto (10)</button>
+          <button class="button" id="startMistakesQuiz" type="button">Revisar meus erros</button>
+        </div>
+        <p id="exerciseMeta" class="muted" aria-live="polite"></p>
+        <div id="exerciseBox"></div>
+      </div>
     </section>
 
     <section id="alunos" class="section">
@@ -259,11 +284,13 @@
     <div class="dialog-actions">
       <button class="button" id="copyScript" type="button">Copiar roteiro em inglês</button>
       <button class="button" id="copyHandout" type="button">Copiar folha do aluno</button>
+      <button class="button" id="practiceTopic" type="button">Praticar este tema</button>
       <button class="button primary" id="printHandout" type="button">Imprimir / salvar PDF</button>
     </div>
     <p id="copyFeedback" class="muted" aria-live="polite"></p>
   </dialog>
 
-  <script src="app.js?v=20261228-alunos"></script>
+  <script src="exercicios.js?v=20261228-exercicios"></script>
+  <script src="app.js?v=20261228-exercicios"></script>
 </body>
 </html>

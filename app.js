@@ -692,6 +692,9 @@ const state = {
   trailDone: new Set(JSON.parse(localStorage.getItem("tutorpt-trail-progress") || "[]")),
   students: JSON.parse(localStorage.getItem("tutorpt-students") || "[]"),
   selectedStudentId: localStorage.getItem("tutorpt-selected-student") || "",
+  exerciseMistakes: new Set(JSON.parse(localStorage.getItem("tutorpt-exercise-mistakes") || "[]")),
+  exerciseBest: JSON.parse(localStorage.getItem("tutorpt-exercise-best") || "{}"),
+  quiz: null,
   current: null
 };
 
@@ -787,7 +790,7 @@ function topicById(id) {
 
 function renderStats() {
   $("#heroStats").textContent =
-    `${TOPICS.length} cartões de temas · ${TRAILS.length} trilhas por objetivo · tempos verbais · ficha do aluno`;
+    `${TOPICS.length} cartões · ${TRAILS.length} trilhas · ${allExerciseQuestions().length} questões interativas · ficha do aluno`;
 }
 
 function renderTrails() {
@@ -1065,6 +1068,153 @@ function studentSummary(student) {
   return lines.join("\n");
 }
 
+function allExerciseQuestions() {
+  if (typeof EXERCISES === "undefined") return [];
+  return Object.entries(EXERCISES).flatMap(([topicId, questions]) =>
+    questions.map((question, index) => ({ ...question, topicId, id: `${topicId}:${index}` }))
+  );
+}
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function normalizeAnswer(value) {
+  return String(value || "")
+    .trim().toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+function populateExerciseTopics() {
+  const select = $("#exerciseTopic");
+  if (!select || select.options.length) return;
+  select.innerHTML = Object.keys(EXERCISES || {}).map((topicId) => {
+    const topic = topicById(topicId);
+    const best = state.exerciseBest[topicId];
+    const bestText = best ? ` · recorde ${best}` : "";
+    return `<option value="${topicId}">${escapeHtml(topic ? topic.title : topicId)}${bestText}</option>`;
+  }).join("");
+  updateExerciseMeta();
+}
+
+function updateExerciseMeta() {
+  const total = allExerciseQuestions().length;
+  const topics = Object.keys(EXERCISES || {}).length;
+  $("#exerciseMeta").textContent =
+    `${total} questões em ${topics} temas · ${state.exerciseMistakes.size} erro(s) guardado(s) para revisar neste navegador.`;
+}
+
+function startQuiz(questions, title, topicId = "") {
+  if (!questions.length) {
+    $("#exerciseBox").innerHTML = `<p class="muted">Nada para praticar aqui ainda. Faça um quiz primeiro — os erros aparecem nesta revisão.</p>`;
+    return;
+  }
+  state.quiz = {
+    questions, title, topicId, index: 0, score: 0, answered: false, wrong: []
+  };
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const quiz = state.quiz;
+  const question = quiz.questions[quiz.index];
+  const topic = topicById(question.topicId);
+  const progress = Math.round((quiz.index / quiz.questions.length) * 100);
+  const answerArea = question.type === "text"
+    ? `<div class="quiz-answer-row">
+         <input id="quizTextAnswer" type="text" placeholder="Escreva sua resposta…" autocomplete="off">
+         <button class="button primary" id="quizCheckText" type="button">Conferir</button>
+       </div>`
+    : `<div class="quiz-options">
+         ${question.options.map((option, index) =>
+           `<button class="quiz-option" type="button" data-quiz-option="${index}">${escapeHtml(option)}</button>`
+         ).join("")}
+       </div>`;
+  $("#exerciseBox").innerHTML = `
+    <div class="quiz-progress" aria-hidden="true"><div style="width:${progress}%"></div></div>
+    <p class="muted">${escapeHtml(quiz.title)} · questão ${quiz.index + 1} de ${quiz.questions.length} · acertos: ${quiz.score}${topic ? ` · tema: ${escapeHtml(topic.title)}` : ""}</p>
+    <p class="quiz-question">${escapeHtml(question.q)}</p>
+    ${answerArea}
+    <div id="quizFeedback"></div>`;
+  const input = $("#quizTextAnswer");
+  if (input) input.focus();
+}
+
+function answerQuiz(isCorrect, chosenIndex = null) {
+  const quiz = state.quiz;
+  if (!quiz || quiz.answered) return;
+  quiz.answered = true;
+  const question = quiz.questions[quiz.index];
+  if (isCorrect) {
+    quiz.score += 1;
+    state.exerciseMistakes.delete(question.id);
+  } else {
+    quiz.wrong.push(question);
+    state.exerciseMistakes.add(question.id);
+  }
+  localStorage.setItem("tutorpt-exercise-mistakes", JSON.stringify([...state.exerciseMistakes]));
+  document.querySelectorAll("[data-quiz-option]").forEach((button) => {
+    const index = Number(button.dataset.quizOption);
+    button.disabled = true;
+    if (index === question.answer) button.classList.add("correct");
+    else if (index === chosenIndex) button.classList.add("wrong");
+  });
+  const correctText = question.type === "text"
+    ? question.answers[0] : question.options[question.answer];
+  $("#quizFeedback").innerHTML = `
+    <div class="quiz-feedback ${isCorrect ? "ok" : "no"}">
+      <strong>${isCorrect ? "Isso mesmo!" : `Quase — a resposta certa é “${escapeHtml(correctText)}”.`}</strong>
+      <p>${escapeHtml(question.why)}</p>
+    </div>
+    <button class="button primary" id="quizNext" type="button">
+      ${quiz.index + 1 < quiz.questions.length ? "Próxima questão" : "Ver resultado"}
+    </button>`;
+  $("#quizNext").focus();
+}
+
+function finishQuiz() {
+  const quiz = state.quiz;
+  const total = quiz.questions.length;
+  const percent = Math.round((quiz.score / total) * 100);
+  if (quiz.topicId) {
+    const previous = state.exerciseBest[quiz.topicId] || "";
+    const previousScore = Number(previous.split("/")[0]) || 0;
+    if (quiz.score >= previousScore) {
+      state.exerciseBest[quiz.topicId] = `${quiz.score}/${total}`;
+      localStorage.setItem("tutorpt-exercise-best", JSON.stringify(state.exerciseBest));
+      $("#exerciseTopic").innerHTML = "";
+      populateExerciseTopics();
+      $("#exerciseTopic").value = quiz.topicId;
+    }
+  }
+  updateExerciseMeta();
+  const message = percent === 100
+    ? "Perfeito! Tema dominado — que tal o desafio misto?"
+    : percent >= 60
+      ? "Muito bem! Revise os erros abaixo e tente de novo para fechar o tema."
+      : "Bom começo. Abra o cartão do tema, releia a regra de bolso e tente outra vez.";
+  $("#exerciseBox").innerHTML = `
+    <p class="quiz-score">${quiz.score} de ${total} (${percent}%)</p>
+    <p>${message}</p>
+    ${quiz.wrong.length ? `
+      <h4>Para revisar</h4>
+      <ul>${quiz.wrong.map((question) => {
+        const topic = topicById(question.topicId);
+        const correctText = question.type === "text" ? question.answers[0] : question.options[question.answer];
+        return `<li>${escapeHtml(question.q)} → <strong>${escapeHtml(correctText)}</strong>${topic ? ` <span class="muted">(${escapeHtml(topic.title)})</span>` : ""}</li>`;
+      }).join("")}</ul>` : ""}
+    <div class="editor-actions">
+      <button class="button primary" id="quizRestart" type="button">Fazer de novo</button>
+      <button class="button" id="quizCopyResult" type="button">Copiar resultado</button>
+    </div>`;
+}
+
 function renderChecklist() {
   $("#checklist").innerHTML = CHECKLIST.map((item, index) => `
     <label class="check-item">
@@ -1113,6 +1263,45 @@ document.addEventListener("click", (event) => {
       saveStudents();
       renderStudents();
     }
+  }
+
+  const quizOption = event.target.closest("[data-quiz-option]");
+  if (quizOption && state.quiz) {
+    const question = state.quiz.questions[state.quiz.index];
+    const chosen = Number(quizOption.dataset.quizOption);
+    answerQuiz(chosen === question.answer, chosen);
+  }
+
+  if (event.target.closest("#quizCheckText") && state.quiz) {
+    const question = state.quiz.questions[state.quiz.index];
+    const value = normalizeAnswer($("#quizTextAnswer").value);
+    answerQuiz(question.answers.some((answer) => normalizeAnswer(answer) === value));
+  }
+
+  if (event.target.closest("#quizNext") && state.quiz) {
+    state.quiz.index += 1;
+    state.quiz.answered = false;
+    if (state.quiz.index < state.quiz.questions.length) renderQuizQuestion();
+    else finishQuiz();
+  }
+
+  if (event.target.closest("#quizRestart") && state.quiz) {
+    const { questions, title, topicId } = state.quiz;
+    startQuiz(shuffle(questions), title, topicId);
+  }
+
+  if (event.target.closest("#quizCopyResult") && state.quiz) {
+    const quiz = state.quiz;
+    const lines = [
+      `TutorPT — ${quiz.title}: ${quiz.score} de ${quiz.questions.length}`,
+      ...quiz.wrong.map((question) => {
+        const correctText = question.type === "text" ? question.answers[0] : question.options[question.answer];
+        return `Revisar: ${question.q} → ${correctText}`;
+      })
+    ];
+    navigator.clipboard.writeText(lines.join("\n"))
+      .then(() => { $("#exerciseMeta").textContent = "Resultado copiado. Cole nas notas da aula ou mande para o aluno."; })
+      .catch(() => { $("#exerciseMeta").textContent = "Não consegui copiar automaticamente neste navegador."; });
   }
 
   const copyTrailButton = event.target.closest("[data-copy-trail]");
@@ -1331,7 +1520,47 @@ $("#importStudents").addEventListener("change", async (event) => {
   }
 });
 
+$("#startTopicQuiz").addEventListener("click", () => {
+  const topicId = $("#exerciseTopic").value;
+  const topic = topicById(topicId);
+  const questions = allExerciseQuestions().filter((question) => question.topicId === topicId);
+  startQuiz(shuffle(questions), topic ? topic.title : "Quiz do tema", topicId);
+});
+
+$("#startMixedQuiz").addEventListener("click", () => {
+  startQuiz(shuffle(allExerciseQuestions()).slice(0, 10), "Desafio misto");
+});
+
+$("#startMistakesQuiz").addEventListener("click", () => {
+  const questions = allExerciseQuestions()
+    .filter((question) => state.exerciseMistakes.has(question.id));
+  startQuiz(shuffle(questions), "Revisão dos meus erros");
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.target.id === "quizTextAnswer" && state.quiz && !state.quiz.answered) {
+    const question = state.quiz.questions[state.quiz.index];
+    const value = normalizeAnswer(event.target.value);
+    answerQuiz(question.answers.some((answer) => normalizeAnswer(answer) === value));
+  }
+});
+
+$("#practiceTopic").addEventListener("click", () => {
+  const topic = state.current;
+  if (!topic) return;
+  if (!EXERCISES[topic.id]) {
+    $("#copyFeedback").textContent = "Este tema ainda não tem quiz. Use o desafio misto na seção Exercícios.";
+    return;
+  }
+  $("#topicDialog").close();
+  $("#exerciseTopic").value = topic.id;
+  const questions = allExerciseQuestions().filter((question) => question.topicId === topic.id);
+  startQuiz(shuffle(questions), topic.title, topic.id);
+  document.getElementById("exercicios").scrollIntoView({ behavior: "smooth" });
+});
+
 populateCategories();
+populateExerciseTopics();
 renderStats();
 renderTrails();
 renderVerbs();

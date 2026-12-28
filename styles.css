@@ -161,6 +161,33 @@ dialog::backdrop { background: rgba(8, 44, 34, .55); backdrop-filter: blur(3px);
 .lesson-entry p { margin: .3rem 0; }
 .lesson-entry .lesson-head { display: flex; justify-content: space-between; gap: .8rem; align-items: start; }
 .mini-button { border: 0; background: none; color: #b3261e; cursor: pointer; font: inherit; font-weight: 700; padding: 0; }
+.exercise-controls { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; }
+.exercise-controls label > span { display: block; margin-bottom: .3rem; font-size: .82rem; font-weight: 750; color: var(--muted); }
+.exercise-controls select {
+  border: 1px solid var(--line); border-radius: 12px; padding: .68rem .8rem;
+  font: inherit; background: #fff; color: var(--ink); min-width: 240px;
+}
+.quiz-progress { height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden; margin: 1rem 0; }
+.quiz-progress > div { height: 100%; background: var(--green); border-radius: 999px; transition: width .25s ease; }
+.quiz-question { font-size: 1.35rem; font-weight: 750; margin: .4rem 0 1rem; }
+.quiz-options { display: grid; gap: .6rem; max-width: 560px; }
+.quiz-option {
+  text-align: left; font: inherit; font-weight: 650; cursor: pointer;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem;
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--green); }
+.quiz-option:disabled { cursor: default; opacity: .85; }
+.quiz-option.correct { background: #e3f4e5; border-color: var(--green); }
+.quiz-option.wrong { background: #fde8e5; border-color: #b3261e; }
+.quiz-answer-row { display: flex; flex-wrap: wrap; gap: .6rem; max-width: 560px; }
+.quiz-answer-row input {
+  flex: 1; min-width: 200px; border: 1px solid var(--line); border-radius: 12px;
+  padding: .68rem .8rem; font: inherit; background: #fff; color: var(--ink);
+}
+.quiz-feedback { border-radius: 14px; padding: .9rem 1.1rem; margin: 1rem 0; max-width: 640px; }
+.quiz-feedback.ok { background: #e3f4e5; }
+.quiz-feedback.no { background: #fff3e0; }
+.quiz-score { font-size: 1.6rem; font-weight: 850; margin: .4rem 0; }
 .trails { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.2rem; }
 .trail {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
