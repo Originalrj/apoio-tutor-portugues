@@ -196,8 +196,486 @@ const TOPICS = [
     mistake: "Traduzir palavra por palavra: “give right”, “take a look” literal. Volte sempre ao bloco e à situação.",
     practice: "Situações-relâmpago: transporte, trabalho, plano que falhou. O aluno usa um bloco em cada.",
     homework: "Diário com 4 blocos: deu certo, não deu, peguei…, dei uma olhada…"
+  },
+  {
+    id: "presente-rotina", title: "Presente: eu falo, você fala, nós falamos", level: "A1", category: "Tempos verbais",
+    tags: "presente rotina falo fala falamos verbos ar er ir conjugação",
+    problem: "O aluno decora o infinitivo e usa “eu falar” para tudo.",
+    rule: "No presente, tire o -r e use a terminação da pessoa: falar → eu falo, você fala, nós falamos, eles falam. Comer → como, come, comemos, comem. Morar e trabalhar seguem o modelo de falar.",
+    script: "In the present, drop the final ‘r’ and add the person ending: ‘eu falo, você fala, nós falamos’. Start with verbs from your routine: morar, trabalhar, comer, estudar.",
+    examples: [["Eu moro no Brasil.", "I live in Brazil."], ["Você trabalha aqui?", "Do you work here?"], ["Nós estudamos português.", "We study Portuguese."], ["Eles comem em casa.", "They eat at home."]],
+    mistake: "“Eu falar português” e “você falo”. Fixe o trio eu falo / você fala / nós falamos como música.",
+    practice: "Rotina em 6 frases: acordo, tomo café, trabalho, almoço, estudo, durmo — depois ele muda para “ele/ela”.",
+    homework: "Escrever a rotina de um dia normal com 8 verbos no presente."
+  },
+  {
+    id: "presente-continuo", title: "Agora: estou fazendo", level: "A1", category: "Tempos verbais",
+    tags: "presente contínuo gerúndio estou fazendo agora -ando -endo -indo",
+    problem: "O aluno usa só o presente simples e não consegue dizer o que está acontecendo agora.",
+    rule: "Estar + verbo com -ando/-endo/-indo: estou falando, está comendo, estamos estudando. Use para agora e para situações temporárias: estou morando aqui este mês.",
+    script: "For right now, use ‘estar’ plus the -ando/-endo form: ‘estou estudando’ means I am studying now. In Portugal you may hear ‘estou a estudar’; in Brazil, ‘estou estudando’ is the everyday form.",
+    examples: [["Estou estudando agora.", "I am studying now."], ["Ela está trabalhando.", "She is working."], ["Estamos esperando o ônibus.", "We are waiting for the bus."], ["Você está ouvindo?", "Are you listening?"]],
+    mistake: "“Estou falar” ou “estou fazo”. O segundo verbo nunca conjuga: estou + falando/comendo/dormindo.",
+    practice: "Foto ou câmera: “O que você está fazendo agora? E sua família?” 6 respostas completas.",
+    homework: "Gravar 4 frases durante o dia: “Agora estou…” em momentos diferentes."
+  },
+  {
+    id: "passado-perfeito", title: "Passado fechado: ontem eu fiz", level: "A2", category: "Tempos verbais",
+    tags: "pretérito perfeito passado ontem falei comi fui fiz tive",
+    problem: "O aluno conta o fim de semana no presente porque o passado parece uma lista infinita de irregulares.",
+    rule: "Fato fechado no passado: falar → falei, você falou, nós falamos; comer → comi, comeu, comemos. Decore só os irregulares de todo dia: fui (ir/ser), fiz, tive, estive, vi, dei.",
+    script: "For a finished past event, use the perfect: ‘ontem eu falei, comi, trabalhei’. Learn the daily irregulars as chunks: ‘fui, fiz, tive, vi’. Yesterday plus a finished action is your signal.",
+    examples: [["Ontem eu trabalhei muito.", "Yesterday I worked a lot."], ["Ela viajou na sexta.", "She traveled on Friday."], ["Nós comemos pizza.", "We ate pizza."], ["Eu fui à praia.", "I went to the beach."]],
+    mistake: "“Ontem eu vou à praia” e “eu fazi”. Âncora temporal primeiro: ontem/semana passada + forma fechada.",
+    practice: "Linha do fim de semana: sábado eu…, domingo eu… — 6 fatos, sem descrição longa.",
+    homework: "Diário de ontem em 8 frases, com pelo menos fui, fiz e tive."
+  },
+  {
+    id: "passado-continuo", title: "Estava fazendo quando…", level: "B1", category: "Tempos verbais",
+    tags: "passado contínuo estava fazendo quando imperfeito história interrupção",
+    problem: "Ao contar uma história, o aluno não separa o que estava acontecendo do fato que interrompeu.",
+    rule: "Estava + -ando/-endo é o filme rodando; o perfeito é a foto do fato: Eu estava dormindo quando o telefone tocou. Cenário contínuo + interrupção fechada.",
+    script: "Think movie versus photo. ‘Estava dormindo’ is the movie running; ‘o telefone tocou’ is the event that interrupts it. That pair makes stories clear.",
+    examples: [["Estava chovendo quando saí.", "It was raining when I left."], ["Eu estava trabalhando quando ela ligou.", "I was working when she called."], ["Nós estávamos comendo quando ele chegou.", "We were eating when he arrived."], ["O que você estava fazendo ontem às oito?", "What were you doing yesterday at eight?"]],
+    mistake: "Usar perfeito nos dois lados e perder a ordem dos fatos. Pergunte: o que já estava acontecendo antes?",
+    practice: "Complete 5 cenas: “Eu estava ___ quando ___.” com situações engraçadas da vida dele.",
+    homework: "Contar um imprevisto real em 6 frases usando estava… quando…"
+  },
+  {
+    id: "futuro-formal", title: "Futuro: farei, será, vai chover?", level: "B1", category: "Tempos verbais",
+    tags: "futuro farei será previsões promessa formal vou fazer",
+    problem: "Depois de aprender “vou + infinitivo”, o aluno estranha o futuro de textos, notícias e promessas.",
+    rule: "No dia a dia, vou fazer resolve quase tudo. O futuro formal (farei, fará, faremos) aparece em promessas, previsões e escrita: Amanhã fará sol. Eu te ligarei. Reconhecer vem antes de produzir.",
+    script: "Everyday future is ‘vou fazer’. The formal future ‘farei’ lives in promises, forecasts and writing. First learn to recognize it; use ‘vou’ when you speak.",
+    examples: [["Amanhã vai chover.", "It will rain tomorrow."], ["Eu te ligo depois.", "I'll call you later."], ["O evento será em maio.", "The event will be in May."], ["Nós faremos o possível.", "We will do our best."]],
+    mistake: "Achar que “vou fazer” está errado por não ser o futuro da gramática. Na conversa, é a forma natural.",
+    practice: "Previsões da semana: tempo, trabalho, família — 3 com vai e 2 com será/fará.",
+    homework: "Escrever 5 planos com vou e reescrever 2 em futuro formal."
+  },
+  {
+    id: "condicional-gostaria", title: "Gentileza: gostaria, poderia, queria", level: "A2", category: "Tempos verbais",
+    tags: "condicional gostaria poderia queria pedido gentil restaurante",
+    problem: "O aluno pede tudo no imperativo ou com “eu quero” e soa seco sem perceber.",
+    rule: "Gostaria de, poderia e queria suavizam pedidos: Gostaria de um café. Você poderia me ajudar? Eu queria trocar este tamanho. É o “would like / could you” do português.",
+    script: "To sound polite, use ‘gostaria de’ for I would like and ‘poderia’ for could you. ‘Eu quero’ is not wrong, but it can sound direct in a shop or restaurant.",
+    examples: [["Gostaria de um café, por favor.", "I would like a coffee, please."], ["Você poderia repetir?", "Could you repeat that?"], ["Eu queria ver o cardápio.", "I'd like to see the menu."], ["Seria possível remarcar?", "Would it be possible to reschedule?"]],
+    mistake: "“Eu gostaria um café” sem o de. Bloco fixo: gostaria de + nome/infinitivo.",
+    practice: "Role-play de restaurante e loja: 6 pedidos, todos com gostaria/poderia/queria.",
+    homework: "Transformar 6 pedidos secos em pedidos gentis por escrito."
+  },
+  {
+    id: "imperativo-pedidos", title: "Pedidos e conselhos: me ajuda? vem cá", level: "A2", category: "Tempos verbais",
+    tags: "imperativo vem fala olha espera conselho pedido não",
+    problem: "O aluno só conhece o imperativo do livro e não reconhece o da conversa brasileira.",
+    rule: "Na conversa com você, o pedido costuma ser a forma simples: Fala devagar, por favor. Olha isso. Espera um pouquinho. Negativo: Não fala assim / Não precisa. Tom e “por favor” fazem a gentileza.",
+    script: "Everyday requests are short: ‘fala devagar, por favor’, ‘olha isso’, ‘espera um pouquinho’. The tone and ‘por favor’ make it friendly, not rude.",
+    examples: [["Fala mais devagar, por favor.", "Speak more slowly, please."], ["Olha que legal!", "Look how cool!"], ["Espera um minutinho.", "Wait just a minute."], ["Não precisa se preocupar.", "No need to worry."]],
+    mistake: "Traduzir todo pedido com “você pode…?” e soar formal demais entre amigos. Mostre os dois registros.",
+    practice: "Conselhos para um amigo cansado/estressado: dorme bem, bebe água, descansa… 6 conselhos.",
+    homework: "Anotar 5 pedidos ouvidos em série ou música e trazer para a aula."
+  },
+  {
+    id: "subjuntivo-intro", title: "Subjuntivo sem medo: espero que você venha", level: "B1", category: "Tempos verbais",
+    tags: "subjuntivo espero que talvez quero que venha seja tenha desejo dúvida",
+    problem: "O aluno foge do subjuntivo e trava em desejo, dúvida e pedido para outra pessoa.",
+    rule: "Depois de espero que, quero que, talvez e é importante que, o verbo muda: espero que você venha, quero que ele seja feliz, talvez chova. Comece com 5 formas: seja, esteja, tenha, venha, faça.",
+    script: "After ‘espero que’, ‘quero que’ and ‘talvez’, the verb changes shape: ‘espero que você venha’. Start with five survival forms: seja, esteja, tenha, venha, faça.",
+    examples: [["Espero que você esteja bem.", "I hope you are well."], ["Quero que ele venha.", "I want him to come."], ["Talvez chova amanhã.", "Maybe it will rain tomorrow."], ["É importante que você descanse.", "It's important that you rest."]],
+    mistake: "“Espero que você está bem” e “talvez vai chover” em contexto cuidado. Ensine o gatilho: espero que/talvez → forma nova.",
+    practice: "Desejos para pessoas reais: “Espero que minha mãe…”, “Quero que meu filho…” 6 frases.",
+    homework: "Cartão de boas-vindas com 4 desejos usando espero que."
+  },
+  {
+    id: "comparativo", title: "Comparar: maior, melhor, mais caro que", level: "A2", category: "Gramática do dia a dia",
+    tags: "comparativo maior menor melhor pior mais menos que superlativo",
+    problem: "O aluno traduz “more good” e “more big” e erra justamente os comparativos mais usados.",
+    rule: "Padrão: mais + adjetivo + que (mais caro que). Irregulares de todo dia: bom → melhor, ruim → pior, grande → maior, pequeno → menor. O mais caro de todos é o superlativo.",
+    script: "The pattern is ‘mais caro que’, more expensive than. Memorize the daily irregulars: melhor, pior, maior, menor. Never say ‘mais bom’ or ‘mais grande’.",
+    examples: [["Este é mais caro que aquele.", "This one is more expensive than that one."], ["Hoje estou melhor.", "I feel better today."], ["São Paulo é maior que o Rio.", "São Paulo is bigger than Rio."], ["É o melhor restaurante da cidade.", "It's the best restaurant in the city."]],
+    mistake: "“Mais melhor” e “mais grande”. Comparativo irregular já carrega o “mais” dentro dele.",
+    practice: "Compare cidades, comidas e preços da vida dele: 8 frases com melhor/maior/mais… que.",
+    homework: "Top 3 pessoal: o melhor filme, a maior cidade que conhece, o prato mais gostoso."
+  },
+  {
+    id: "possessivos", title: "meu, minha, dele, dela: de quem é?", level: "A1", category: "Gramática do dia a dia",
+    tags: "possessivo meu minha seu sua dele dela nosso",
+    problem: "O aluno confunde seu/sua (de você ou dele?) e concorda com o dono em vez da coisa.",
+    rule: "Meu/minha concorda com a coisa: meu carro, minha casa. Para evitar ambiguidade, brasileiro usa dele/dela: o carro dele, a casa dela. Nosso/nossa = our.",
+    script: "‘Meu/minha’ agrees with the thing, not the owner: ‘meu carro, minha casa’. For his or hers, Brazilians say ‘dele’ and ‘dela’ to avoid confusion.",
+    examples: [["Meu nome é Ana.", "My name is Ana."], ["Minha casa é pequena.", "My house is small."], ["O carro dele é novo.", "His car is new."], ["Nossa aula é às oito.", "Our class is at eight."]],
+    mistake: "“Minha carro” e usar “seu” para tudo. Pergunte sempre: a coisa é masculina ou feminina?",
+    practice: "Mostre objetos e fotos: meu, minha, dele, dela, nosso — 10 respostas rápidas.",
+    homework: "Descrever a família com meu/minha/dele/dela em 8 frases."
+  },
+  {
+    id: "demonstrativos", title: "este, esse, aquele · aqui, aí, lá", level: "A2", category: "Gramática do dia a dia",
+    tags: "demonstrativo este esse aquele isto isso aquilo aqui aí lá",
+    problem: "This/that viram uma palavra só e o aluno aponta para o lugar errado na frase.",
+    rule: "Perto de mim: este/aqui. Perto de você ou já mencionado: esse/aí. Longe dos dois: aquele/lá. Na conversa, esse aparece muito: “esse restaurante é bom?”",
+    script: "‘Este’ is near me, ‘esse’ is near you or already mentioned, ‘aquele’ is far from both. Match them with aqui, aí and lá.",
+    examples: [["Este café está ótimo.", "This coffee is great."], ["Esse restaurante é bom?", "Is that restaurant good?"], ["Aquele prédio é um hotel.", "That building over there is a hotel."], ["O que é isso?", "What is this/that?"]],
+    mistake: "Usar “este” para tudo que está longe. Treine com o corpo: perto de mim, perto de você, longe.",
+    practice: "Na sala ou em foto: este, esse, aquele com 9 objetos e lugares.",
+    homework: "Descrever a rua dele usando aqui, aí e lá."
+  },
+  {
+    id: "perguntas", title: "Perguntar tudo: o que, qual, onde, por quê?", level: "A1", category: "Conversa real",
+    tags: "perguntas interrogativo que qual quem onde quando como quanto por que porque",
+    problem: "O aluno sabe responder, mas trava para fazer a pergunta — e a conversa morre.",
+    rule: "Kit de perguntas: O que é isso? Qual é o seu nome? Quem é ele? Onde você mora? Quando é a aula? Como você está? Quanto custa? Por que você estuda português? Resposta com porque.",
+    script: "Learn questions as whole chunks: ‘onde você mora?’, ‘quanto custa?’, ‘por que você estuda português?’ And remember: question ‘por que’, answer ‘porque’.",
+    examples: [["Onde você mora?", "Where do you live?"], ["Quanto custa isso?", "How much is this?"], ["Por que você estuda português?", "Why do you study Portuguese?"], ["Porque eu amo o Brasil.", "Because I love Brazil."]],
+    mistake: "Confundir por que (pergunta) com porque (resposta) e usar “que” onde cabe “qual” para escolha/nome.",
+    practice: "Entrevista invertida: o aluno faz 8 perguntas para você e anota as respostas.",
+    homework: "Preparar 6 perguntas para fazer a um brasileiro de verdade."
+  },
+  {
+    id: "quantidades", title: "pouco, algum, nenhum, todo, tudo", level: "A2", category: "Gramática do dia a dia",
+    tags: "quantidade pouco pouca algum nenhum todo tudo todos cada",
+    problem: "Quantidade vira tradução literal e o aluno mistura todo com tudo e algum com nenhum.",
+    rule: "Pouco/pouca concorda como muito: pouco tempo, pouca água. Algum = some em pergunta/afirmação; nenhum = none com negação. Todo dia = every day; tudo = everything; todos = everybody/all of them.",
+    script: "‘Pouco’ works like ‘muito’: pouco tempo, pouca água. ‘Todo dia’ is every day, ‘tudo’ is everything, ‘todos’ is everyone. And ‘nenhum’ goes with a negative sentence.",
+    examples: [["Tenho pouco tempo hoje.", "I have little time today."], ["Você tem algum problema?", "Do you have any problem?"], ["Não tenho nenhum problema.", "I have no problem."], ["Estudo português todo dia.", "I study Portuguese every day."]],
+    mistake: "“Estudo tudo dia” e “não tenho algum”. Separe: todo + nome singular; tudo sozinho.",
+    practice: "Verdade ou mentira sobre a rotina dele com todo dia, às vezes, nunca, tudo, nada.",
+    homework: "8 frases sobre a semana usando pouco, algum, nenhum, todo e tudo."
+  },
+  {
+    id: "frequencia", title: "sempre, nunca, às vezes, geralmente", level: "A1", category: "Conversa real",
+    tags: "frequência sempre nunca às vezes geralmente raramente rotina advérbio",
+    problem: "Sem advérbios de frequência, a rotina do aluno vira lista seca e imprecisa.",
+    rule: "Escala de frequência: sempre → geralmente → às vezes → raramente → nunca. Posição natural: antes do verbo ou no começo: Eu sempre acordo cedo. Às vezes, trabalho em casa. Nunca com negação dupla não precisa: nunca acordo tarde.",
+    script: "Build the frequency scale: sempre, geralmente, às vezes, raramente, nunca. Put it before the verb: ‘eu sempre acordo cedo’.",
+    examples: [["Eu sempre tomo café.", "I always drink coffee."], ["Às vezes trabalho em casa.", "Sometimes I work from home."], ["Ele nunca chega atrasado.", "He never arrives late."], ["Geralmente almoço ao meio-dia.", "I usually have lunch at noon."]],
+    mistake: "“Eu não nunca…” copiando o inglês. Com nunca antes do verbo, a frase já está negativa.",
+    practice: "Escala pessoal: 10 hábitos dele classificados de sempre a nunca, com frases completas.",
+    homework: "Rotina real da semana com 8 advérbios de frequência."
+  },
+  {
+    id: "pronomes-objeto", title: "me, te, ele, ela: eu te ajudo", level: "B1", category: "Gramática do dia a dia",
+    tags: "pronome objeto me te o a lhe para mim comigo você",
+    problem: "O aluno evita pronomes e repete o nome, ou coloca o pronome no lugar do livro e soa artificial.",
+    rule: "Na conversa brasileira: Eu te ajudo. Ele me ligou. Eu vi ela ontem (fala comum; na escrita cuidada, eu a vi). Para mim, comigo, para você são as formas seguras depois de preposição.",
+    script: "In conversation, say ‘eu te ajudo’ and ‘ele me ligou’. After a preposition use ‘para mim’ and ‘comigo’, never ‘para eu’.",
+    examples: [["Eu te ajudo.", "I'll help you."], ["Ela me ligou ontem.", "She called me yesterday."], ["Isso é para mim?", "Is this for me?"], ["Você vem comigo?", "Are you coming with me?"]],
+    mistake: "“Para eu fazer” quando o sujeito é ele/ela, e “com eu”. Depois de preposição: mim, você, ele, ela, nós.",
+    practice: "Troque nomes por pronomes em 8 frases de situações reais: ligar, ajudar, ver, esperar.",
+    homework: "Diálogo curto com me, te, para mim e comigo."
+  },
+  {
+    id: "lugares", title: "Onde fica? em cima, ao lado, perto, longe", level: "A1", category: "Situações reais",
+    tags: "lugar posição em cima embaixo ao lado perto longe entre atrás frente direções",
+    problem: "O aluno sabe o nome dos lugares, mas não consegue dizer onde as coisas estão.",
+    rule: "Blocos de posição: em cima da mesa, embaixo da cama, ao lado do banco, perto da praia, longe do centro, atrás da porta, na frente da escola, entre o banco e a farmácia.",
+    script: "Learn position in chunks: ‘em cima da mesa’, ‘ao lado do banco’, ‘perto da praia’. The little word after changes: da, do, de.",
+    examples: [["O livro está em cima da mesa.", "The book is on the table."], ["Moro perto da praia.", "I live near the beach."], ["O banco fica ao lado da farmácia.", "The bank is next to the pharmacy."], ["O aeroporto é longe daqui?", "Is the airport far from here?"]],
+    mistake: "Omitir a preposição: “moro perto praia”. Bloco inteiro sempre: perto de, longe de, ao lado de.",
+    practice: "Descreva a sala e o bairro: 8 frases de posição sem olhar para a lista.",
+    homework: "Mapa falado: como chegar da casa dele ao mercado, com perto/longe/ao lado."
+  },
+  {
+    id: "apresentacao", title: "Primeira aula: se apresentar sem travar", level: "A1", category: "Situações reais",
+    tags: "apresentação primeira aula nome origem profissão hobby prazer conhecer",
+    problem: "Aluno novo trava na apresentação e o tutor não sabe o que perguntar além do nome.",
+    rule: "Roteiro de apresentação: Meu nome é…, sou de…, moro em…, trabalho com…, gosto de…, estudo português porque…. Prazer em conhecer você fecha com simpatia.",
+    script: "Use a five-sentence introduction: name, origin, where you live, work, and why you study Portuguese. It gives every new student an instant win.",
+    examples: [["Meu nome é John, sou dos Estados Unidos.", "My name is John, I'm from the United States."], ["Moro em Nova York e trabalho com tecnologia.", "I live in New York and work in tech."], ["Estudo português porque minha esposa é brasileira.", "I study Portuguese because my wife is Brazilian."], ["Prazer em conhecer você!", "Nice to meet you!"]],
+    mistake: "“Eu sou John” está certo, mas só isso é pouco. Nome + origem + motivo já cria conversa.",
+    practice: "Apresentação de 30 segundos, depois o tutor faz 3 perguntas sobre o que ouviu.",
+    homework: "Gravar a apresentação e trazer 3 perguntas para o tutor."
+  },
+  {
+    id: "restaurante", title: "Restaurante: pedir, perguntar e pagar", level: "A2", category: "Situações reais",
+    tags: "restaurante cardápio pedir conta garçom sem cebola para viagem comida",
+    problem: "O aluno sabe nomes de comida, mas não o roteiro completo de um restaurante brasileiro.",
+    rule: "Roteiro: Uma mesa para dois, por favor. Posso ver o cardápio? O que você recomenda? Sem cebola, por favor. A conta, por favor. Aceita cartão ou Pix? Para viagem = to go.",
+    script: "Learn the restaurant script as a sequence: table, menu, recommendation, order, bill, payment. Chunks beat single food words.",
+    examples: [["Uma mesa para dois, por favor.", "A table for two, please."], ["O que você recomenda?", "What do you recommend?"], ["Sem cebola, por favor.", "No onion, please."], ["A conta, por favor. Aceita Pix?", "The bill, please. Do you accept Pix?"]],
+    mistake: "Chamar o garçom com “ei!” ou estalar os dedos. “Com licença” + gesto resolve com educação.",
+    practice: "Role-play completo: chegada, pedido com restrição, sobremesa e conta dividida.",
+    homework: "Escrever o pedido ideal dele num restaurante brasileiro, do início à conta."
+  },
+  {
+    id: "compras", title: "Compras: preço, tamanho, desconto e Pix", level: "A2", category: "Situações reais",
+    tags: "compras preço quanto custa tamanho provar desconto cartão pix loja",
+    problem: "Na loja, o aluno entende o preço mas não consegue negociar, provar ou trocar.",
+    rule: "Kit da loja: Quanto custa? Tem um tamanho maior/menor? Posso provar? Tem desconto no Pix? Posso trocar se não servir? Só estou olhando, obrigado.",
+    script: "Shopping chunks: ‘quanto custa?’, ‘posso provar?’, ‘tem desconto no Pix?’ and the polite shield ‘só estou olhando, obrigado’.",
+    examples: [["Quanto custa esta camisa?", "How much is this shirt?"], ["Tem um tamanho maior?", "Do you have a bigger size?"], ["Posso provar?", "Can I try it on?"], ["Tem desconto pagando no Pix?", "Is there a discount paying with Pix?"]],
+    mistake: "Confundir caro (expensive) com carro (car) na pronúncia e “barato” com qualidade ruim — barato é só preço baixo.",
+    practice: "Loja simulada com 3 produtos, tamanhos e negociação de desconto.",
+    homework: "Lista de compras com preços imaginados e 4 perguntas para o vendedor."
+  },
+  {
+    id: "viagem-hotel", title: "Viagem: aeroporto, hotel e transporte", level: "A2", category: "Situações reais",
+    tags: "viagem hotel aeroporto reserva check-in voo mala táxi transporte",
+    problem: "Aluno que viaja ao Brasil decora vocabulário solto e trava no balcão do hotel.",
+    rule: "Roteiro de chegada: Tenho uma reserva em nome de… O café da manhã está incluído? Qual é a senha do Wi-Fi? Preciso de um táxi para o aeroporto. Meu voo atrasou / foi cancelado.",
+    script: "Travel script: reservation in my name, is breakfast included, Wi-Fi password, taxi to the airport. Rehearse the counter conversation before the trip.",
+    examples: [["Tenho uma reserva em nome de Smith.", "I have a reservation under Smith."], ["O café da manhã está incluído?", "Is breakfast included?"], ["Qual é a senha do Wi-Fi?", "What is the Wi-Fi password?"], ["Meu voo foi cancelado.", "My flight was canceled."]],
+    mistake: "“Reserva” é o substantivo; o verbo é reservar. E senha aqui é password, não só PIN.",
+    practice: "Check-in simulado com problema: quarto sem ar-condicionado, pedido de troca gentil.",
+    homework: "Montar o roteiro da próxima viagem dele em 8 frases."
+  },
+  {
+    id: "medico", title: "Saúde: estou com dor, preciso de ajuda", level: "A2", category: "Situações reais",
+    tags: "médico saúde dor cabeça febre farmácia remédio sintoma emergência",
+    problem: "Na hora da dor, o aluno não consegue dizer onde dói nem desde quando.",
+    rule: "Estrutura de sintoma: Estou com dor de cabeça / dor nas costas. Estou com febre. Começou ontem. Sou alérgico a… Preciso de um médico / de uma farmácia.",
+    script: "Symptoms follow a pattern: ‘estou com dor de cabeça’, ‘estou com febre’, ‘começou ontem’. Add allergies: ‘sou alérgico a…’.",
+    examples: [["Estou com dor de cabeça.", "I have a headache."], ["Estou com febre desde ontem.", "I've had a fever since yesterday."], ["Sou alérgico a penicilina.", "I'm allergic to penicillin."], ["Onde fica a farmácia mais próxima?", "Where is the nearest pharmacy?"]],
+    mistake: "“Eu tenho dor” soa tradução; o natural é estou com dor. E remédio é medicine, receita é prescription.",
+    practice: "Consulta simulada: sintoma, desde quando, alergia e pergunta sobre o remédio.",
+    homework: "Cartão de emergência pessoal em português: alergias, remédios e contato."
+  },
+  {
+    id: "trabalho", title: "Trabalho: reunião, e-mail e entrevista", level: "B1", category: "Situações reais",
+    tags: "trabalho reunião e-mail entrevista formal prazo equipe projeto",
+    problem: "O aluno conversacional trava no registro profissional e soa informal demais ou robótico.",
+    rule: "Blocos profissionais: Podemos marcar uma reunião? Vou verificar e te retorno. Qual é o prazo? Segue em anexo. Atenciosamente fecha e-mail formal; abraço fecha e-mail entre colegas.",
+    script: "Professional chunks: ‘podemos marcar uma reunião?’, ‘vou verificar e te retorno’, ‘qual é o prazo?’ Close formal email with ‘atenciosamente’, colleagues with ‘abraço’.",
+    examples: [["Podemos marcar uma reunião amanhã?", "Can we schedule a meeting tomorrow?"], ["Vou verificar e te retorno ainda hoje.", "I'll check and get back to you today."], ["Qual é o prazo do projeto?", "What is the project deadline?"], ["Segue em anexo o relatório.", "The report is attached."]],
+    mistake: "Usar “tá” e “né” em e-mail formal, ou “atenciosamente” para o colega do lado. Registro é contexto.",
+    practice: "Transforme 4 mensagens informais em e-mails profissionais curtos.",
+    homework: "Escrever um e-mail real de trabalho em português, com abertura e fechamento."
+  },
+  {
+    id: "remarcar", title: "Marcar, remarcar e cancelar sem culpa", level: "A2", category: "Situações reais",
+    tags: "marcar remarcar cancelar horário aula compromisso desculpa imprevisto",
+    problem: "Aluno e tutor precisam remarcar aula e a mensagem sai seca ou confusa.",
+    rule: "Modelo gentil: Oi, tudo bem? Surgiu um imprevisto e não vou conseguir fazer a aula de hoje. Podemos remarcar para quinta, no mesmo horário? Desculpa o transtorno e obrigado pela compreensão.",
+    script: "Rescheduling formula: greeting, unexpected problem, clear request with a new time, apology and thanks. It protects the relationship, not just the calendar.",
+    examples: [["Surgiu um imprevisto no trabalho.", "Something unexpected came up at work."], ["Não vou conseguir fazer a aula hoje.", "I won't be able to make today's class."], ["Podemos remarcar para quinta?", "Can we reschedule to Thursday?"], ["Desculpa o transtorno.", "Sorry for the inconvenience."]],
+    mistake: "“Cancelar a aula” sem propor novo horário soa abandono. Sempre ofereça alternativa.",
+    practice: "Escreva 3 mensagens: remarcar, atrasar 10 minutos e confirmar a aula.",
+    homework: "Salvar o modelo no celular e adaptar com os horários reais dele."
+  },
+  {
+    id: "pronuncia", title: "Pronúncia: ão, lh, nh, r e x", level: "A2", category: "Pronúncia e escuta",
+    tags: "pronúncia ão lh nh r x som nasal filho manhã carro táxi",
+    problem: "O aluno lê português como inglês/espanhol e sons-chave saem irreconhecíveis.",
+    rule: "Cinco sons para treinar: ão nasal (pão, não, então), lh (filho, trabalho), nh (manhã, vinho), r forte no início (rio, rua) e x com vários sons (táxi, caixa, próximo). Treine em palavras da vida dele.",
+    script: "Five sounds unlock Brazilian pronunciation: nasal ‘ão’ in pão, ‘lh’ in filho, ‘nh’ in manhã, strong initial ‘r’, and the many sounds of ‘x’. Drill them inside real words.",
+    examples: [["pão, não, então, coração", "bread, no, so/then, heart"], ["filho, trabalho, olho", "son, work, eye"], ["manhã, vinho, banho", "morning, wine, shower"], ["rio, rua, carro", "river, street, car"]],
+    mistake: "Pronunciar “não” como “nao” sem nasalizar e “filho” como “filo”. Som novo pede boca nova: exagere no treino.",
+    practice: "Pares mínimos e trava-língua curto: “O filho do vizinho toma vinho de manhã.” Repita devagar e rápido.",
+    homework: "Gravar 10 palavras difíceis e comparar com a gravação do tutor."
+  },
+  {
+    id: "cumprimentos", title: "Cumprimentos e o obrigado/obrigada", level: "A1", category: "Cultura e tom",
+    tags: "cumprimento bom dia tudo bem obrigado obrigada de nada tchau cultura",
+    problem: "O aluno acerta a gramática e erra o social: obrigada sendo homem, tchau seco, sem perguntar como a pessoa está.",
+    rule: "Obrigado/obrigada concorda com quem fala: homem diz obrigado, mulher diz obrigada. Cumprimento brasileiro vem com pergunta: Oi, tudo bem? — Tudo bem, e você? Tchau, até logo, se cuida fecham com carinho.",
+    script: "‘Obrigado’ or ‘obrigada’ matches the speaker: men say obrigado, women say obrigada. And Brazilian greetings come with a question: ‘oi, tudo bem?’",
+    examples: [["Oi, tudo bem? — Tudo bem, e você?", "Hi, how are you? — Fine, and you?"], ["Muito obrigado pela ajuda.", "Thank you very much for the help. (man speaking)"], ["De nada, imagina!", "You're welcome, don't mention it!"], ["Tchau, se cuida!", "Bye, take care!"]],
+    mistake: "Responder “obrigada” por copiar a tutora. Mostre que a palavra descreve quem agradece, não quem recebe.",
+    practice: "Cumprimentos em cadeia: chegada, agradecimento, despedida — com três níveis de formalidade.",
+    homework: "Observar cumprimentos numa série brasileira e anotar 5 fórmulas."
   }
 ];
+
+const TRAILS = [
+  {
+    id: "comecando-do-zero", title: "Começando do zero", level: "A1", audience: "Aluno novo, sem base",
+    description: "As primeiras aulas para sair do silêncio: se apresentar, perguntar e falar da rotina.",
+    outcome: "Ao final, o aluno se apresenta, faz perguntas básicas e descreve o dia dele.",
+    steps: [
+      ["apresentacao", "Apresentação de 30 segundos"],
+      ["cumprimentos", "Cumprimentar e agradecer do jeito brasileiro"],
+      ["ser-estar", "Quem eu sou × como estou"],
+      ["perguntas", "Fazer perguntas, não só responder"],
+      ["presente-rotina", "Rotina no presente"],
+      ["gostar-de", "Gostos com gostar de"],
+      ["possessivos", "Minha família, meu trabalho"],
+      ["frequencia", "Sempre, às vezes, nunca"]
+    ]
+  },
+  {
+    id: "viagem-brasil", title: "Viagem ao Brasil", level: "A1–A2", audience: "Aluno com viagem marcada",
+    description: "Sobrevivência simpática: hotel, restaurante, compras, direções e pedidos gentis.",
+    outcome: "Ao final, o aluno resolve chegada, comida, compras e imprevistos sem depender só do inglês.",
+    steps: [
+      ["cumprimentos", "Primeira impressão"],
+      ["viagem-hotel", "Aeroporto e hotel"],
+      ["lugares", "Onde fica tudo"],
+      ["restaurante", "Pedir e pagar"],
+      ["compras", "Preço, tamanho e Pix"],
+      ["condicional-gostaria", "Pedidos gentis"],
+      ["quantidades", "Pouco, algum, nenhum"],
+      ["medico", "Se algo der errado com a saúde"]
+    ]
+  },
+  {
+    id: "conversacao-dia-a-dia", title: "Conversação do dia a dia", level: "A2–B1", audience: "Aluno que já entende, mas trava para falar",
+    description: "Os blocos que fazem a conversa fluir: já/ainda, também/nem, ficar, dar/pegar e o -inho.",
+    outcome: "Ao final, o aluno sustenta conversa sobre rotina, planos e histórias com naturalidade.",
+    steps: [
+      ["presente-continuo", "O que está acontecendo agora"],
+      ["ja-ainda", "Já fiz, ainda não fiz"],
+      ["tambem", "Eu também / nem eu"],
+      ["ficar", "O verbo curinga"],
+      ["dar-pegar", "Dar certo, pegar ônibus"],
+      ["diminutivo", "Cafezinho e gentileza"],
+      ["expressoes", "Saudade, jeito e né"],
+      ["pronuncia", "Sons que destravam a fala"]
+    ]
+  },
+  {
+    id: "tempos-verbais", title: "Tempos verbais sem medo", level: "A1–B1", audience: "Aluno que mistura ontem, hoje e amanhã",
+    description: "A linha do tempo completa, um tempo por aula, sempre com histórias da vida do aluno.",
+    outcome: "Ao final, o aluno conta o passado, descreve o presente, faz planos e pede com gentileza.",
+    steps: [
+      ["presente-rotina", "Presente e rotina"],
+      ["presente-continuo", "Agora: estou fazendo"],
+      ["passado-perfeito", "Ontem eu fiz"],
+      ["perfeito-imperfeito", "Fiz × fazia: fato e cenário"],
+      ["passado-continuo", "Estava fazendo quando…"],
+      ["futuro-ir", "Planos com vou + infinitivo"],
+      ["condicional-gostaria", "Gostaria e poderia"],
+      ["subjuntivo-intro", "Espero que você venha"]
+    ]
+  },
+  {
+    id: "morar-no-brasil", title: "Morar no Brasil", level: "A2–B1", audience: "Aluno que mora ou vai morar no Brasil",
+    description: "Vida real completa: casa, bairro, saúde, compras, compromissos e burocracia do cotidiano.",
+    outcome: "Ao final, o aluno resolve o cotidiano e entende o tom das interações brasileiras.",
+    steps: [
+      ["lugares", "Bairro e direções"],
+      ["compras", "Mercado, loja e Pix"],
+      ["medico", "Farmácia e consulta"],
+      ["remarcar", "Compromissos sem culpa"],
+      ["voce-tu", "Você, tu, senhor/senhora"],
+      ["contracoes", "No, na, do, da no automático"],
+      ["comparativo", "Comparar preços e lugares"],
+      ["diminutivo", "O tom carinhoso do dia a dia"]
+    ]
+  },
+  {
+    id: "trabalho-reunioes", title: "Trabalho e reuniões", level: "B1", audience: "Aluno profissional",
+    description: "Registro profissional sem perder a naturalidade: reunião, e-mail, prazo e apresentação.",
+    outcome: "Ao final, o aluno participa de reunião, escreve e-mail claro e negocia prazos.",
+    steps: [
+      ["apresentacao", "Apresentação profissional"],
+      ["trabalho", "Reunião, e-mail e prazo"],
+      ["conseguir-poder", "Posso × consigo"],
+      ["condicional-gostaria", "Pedidos diplomáticos"],
+      ["futuro-formal", "Promessas e previsões"],
+      ["subjuntivo-intro", "É importante que…"],
+      ["pronomes-objeto", "Eu te envio, me confirma"],
+      ["remarcar", "Remarcar com elegância"]
+    ]
+  },
+  {
+    id: "familia-brasileira", title: "Família brasileira e relacionamento", level: "A2–B1", audience: "Aluno com parceiro(a) ou família no Brasil",
+    description: "Conversar com a família, contar histórias, falar de sentimentos e participar da mesa do almoço.",
+    outcome: "Ao final, o aluno conversa com sogros, conta o fim de semana e entende as expressões afetivas.",
+    steps: [
+      ["cumprimentos", "Chegar bem na casa da família"],
+      ["possessivos", "Minha sogra, o carro dele"],
+      ["saber-conhecer", "Conhecer pessoas e lugares"],
+      ["passado-perfeito", "Contar o fim de semana"],
+      ["perfeito-imperfeito", "Histórias de infância"],
+      ["expressoes", "Saudade e jeito"],
+      ["diminutivo", "Carinho no -inho"],
+      ["demonstrativos", "Este, esse, aquele na mesa"]
+    ]
+  },
+  {
+    id: "gramatica-que-trava", title: "Gramática que trava todo mundo", level: "A2–B1", audience: "Aluno analítico, que pede a regra",
+    description: "Os clássicos que geram dúvida em toda turma, com regra de bolso e erro previsto.",
+    outcome: "Ao final, o aluno explica a própria escolha gramatical sem decorar tabela.",
+    steps: [
+      ["muito-muita", "Muito × muita"],
+      ["genero", "O ou a?"],
+      ["por-para", "Por × para"],
+      ["ser-estar", "Ser × estar"],
+      ["tem", "Tem = there is"],
+      ["gostar-de", "Gostar de + infinitivo"],
+      ["quantidades", "Todo, tudo, nenhum"],
+      ["comparativo", "Melhor, maior, mais… que"]
+    ]
+  }
+];
+
+const VERBS = {
+  falar: {
+    label: "falar (regular -ar)",
+    rows: [
+      ["Presente", "hoje / sempre", ["falo", "fala", "falamos", "falam"]],
+      ["Passado fechado", "ontem eu…", ["falei", "falou", "falamos", "falaram"]],
+      ["Passado cenário", "quando eu era…", ["falava", "falava", "falávamos", "falavam"]],
+      ["Agora", "estou…", ["estou falando", "está falando", "estamos falando", "estão falando"]],
+      ["Futuro do dia a dia", "amanhã eu…", ["vou falar", "vai falar", "vamos falar", "vão falar"]],
+      ["Gentileza / hipótese", "eu… se pudesse", ["falaria", "falaria", "falaríamos", "falariam"]]
+    ]
+  },
+  comer: {
+    label: "comer (regular -er)",
+    rows: [
+      ["Presente", "hoje / sempre", ["como", "come", "comemos", "comem"]],
+      ["Passado fechado", "ontem eu…", ["comi", "comeu", "comemos", "comeram"]],
+      ["Passado cenário", "quando eu era…", ["comia", "comia", "comíamos", "comiam"]],
+      ["Agora", "estou…", ["estou comendo", "está comendo", "estamos comendo", "estão comendo"]],
+      ["Futuro do dia a dia", "amanhã eu…", ["vou comer", "vai comer", "vamos comer", "vão comer"]],
+      ["Gentileza / hipótese", "eu… se pudesse", ["comeria", "comeria", "comeríamos", "comeriam"]]
+    ]
+  },
+  partir: {
+    label: "partir (regular -ir)",
+    rows: [
+      ["Presente", "hoje / sempre", ["parto", "parte", "partimos", "partem"]],
+      ["Passado fechado", "ontem eu…", ["parti", "partiu", "partimos", "partiram"]],
+      ["Passado cenário", "quando eu era…", ["partia", "partia", "partíamos", "partiam"]],
+      ["Agora", "estou…", ["estou partindo", "está partindo", "estamos partindo", "estão partindo"]],
+      ["Futuro do dia a dia", "amanhã eu…", ["vou partir", "vai partir", "vamos partir", "vão partir"]],
+      ["Gentileza / hipótese", "eu… se pudesse", ["partiria", "partiria", "partiríamos", "partiriam"]]
+    ]
+  },
+  ser: {
+    label: "ser (irregular essencial)",
+    rows: [
+      ["Presente", "hoje / sempre", ["sou", "é", "somos", "são"]],
+      ["Passado fechado", "ontem eu…", ["fui", "foi", "fomos", "foram"]],
+      ["Passado cenário", "quando eu era…", ["era", "era", "éramos", "eram"]],
+      ["Agora", "estou…", ["—", "—", "—", "—"]],
+      ["Futuro do dia a dia", "amanhã eu…", ["vou ser", "vai ser", "vamos ser", "vão ser"]],
+      ["Gentileza / hipótese", "eu… se pudesse", ["seria", "seria", "seríamos", "seriam"]]
+    ]
+  },
+  ter: {
+    label: "ter (irregular essencial)",
+    rows: [
+      ["Presente", "hoje / sempre", ["tenho", "tem", "temos", "têm"]],
+      ["Passado fechado", "ontem eu…", ["tive", "teve", "tivemos", "tiveram"]],
+      ["Passado cenário", "quando eu era…", ["tinha", "tinha", "tínhamos", "tinham"]],
+      ["Agora", "estou…", ["estou tendo", "está tendo", "estamos tendo", "estão tendo"]],
+      ["Futuro do dia a dia", "amanhã eu…", ["vou ter", "vai ter", "vamos ter", "vão ter"]],
+      ["Gentileza / hipótese", "eu… se pudesse", ["teria", "teria", "teríamos", "teriam"]]
+    ]
+  },
+  ir: {
+    label: "ir (irregular essencial)",
+    rows: [
+      ["Presente", "hoje / sempre", ["vou", "vai", "vamos", "vão"]],
+      ["Passado fechado", "ontem eu…", ["fui", "foi", "fomos", "foram"]],
+      ["Passado cenário", "quando eu era…", ["ia", "ia", "íamos", "iam"]],
+      ["Agora", "estou…", ["estou indo", "está indo", "estamos indo", "estão indo"]],
+      ["Futuro do dia a dia", "amanhã eu…", ["vou ir", "vai ir", "vamos ir", "vão ir"]],
+      ["Gentileza / hipótese", "eu… se pudesse", ["iria", "iria", "iríamos", "iriam"]]
+    ]
+  },
+  fazer: {
+    label: "fazer (irregular essencial)",
+    rows: [
+      ["Presente", "hoje / sempre", ["faço", "faz", "fazemos", "fazem"]],
+      ["Passado fechado", "ontem eu…", ["fiz", "fez", "fizemos", "fizeram"]],
+      ["Passado cenário", "quando eu era…", ["fazia", "fazia", "fazíamos", "faziam"]],
+      ["Agora", "estou…", ["estou fazendo", "está fazendo", "estamos fazendo", "estão fazendo"]],
+      ["Futuro do dia a dia", "amanhã eu…", ["vou fazer", "vai fazer", "vamos fazer", "vão fazer"]],
+      ["Gentileza / hipótese", "eu… se pudesse", ["faria", "faria", "faríamos", "fariam"]]
+    ]
+  }
+};
 
 const CHECKLIST = [
   "Objetivo da aula em uma frase",
@@ -211,6 +689,7 @@ const CHECKLIST = [
 const state = {
   favorites: new Set(JSON.parse(localStorage.getItem("tutorpt-favorites") || "[]")),
   checked: new Set(JSON.parse(localStorage.getItem("tutorpt-checklist") || "[]")),
+  trailDone: new Set(JSON.parse(localStorage.getItem("tutorpt-trail-progress") || "[]")),
   current: null
 };
 
@@ -300,6 +779,77 @@ async function copyText(text, message) {
   }
 }
 
+function topicById(id) {
+  return TOPICS.find((topic) => topic.id === id);
+}
+
+function renderStats() {
+  $("#heroStats").textContent =
+    `${TOPICS.length} cartões de temas · ${TRAILS.length} trilhas por objetivo · tempos verbais em linha do tempo`;
+}
+
+function renderTrails() {
+  $("#trails").innerHTML = TRAILS.map((trail) => {
+    const doneCount = trail.steps.filter(([topicId]) => state.trailDone.has(`${trail.id}:${topicId}`)).length;
+    const steps = trail.steps.map(([topicId, focus], index) => {
+      const topic = topicById(topicId);
+      const key = `${trail.id}:${topicId}`;
+      const done = state.trailDone.has(key);
+      return `
+        <li class="${done ? "done" : ""}">
+          <input type="checkbox" data-trail-step="${key}" ${done ? "checked" : ""}
+            aria-label="Marcar aula ${index + 1} da trilha ${escapeHtml(trail.title)} como feita">
+          <span class="step-text">
+            <button class="text-button" type="button" data-open-topic="${topicId}">${index + 1}. ${escapeHtml(topic ? topic.title : topicId)}</button>
+            <small>${escapeHtml(focus)}${topic ? ` · ${escapeHtml(topic.level)}` : ""}</small>
+          </span>
+        </li>`;
+    }).join("");
+    return `
+      <article class="trail">
+        <div class="meta">
+          <span class="tag">${escapeHtml(trail.level)} · ${trail.steps.length} aulas</span>
+        </div>
+        <h3>${escapeHtml(trail.title)}</h3>
+        <p><strong>Para quem:</strong> ${escapeHtml(trail.audience)}</p>
+        <p>${escapeHtml(trail.description)}</p>
+        <p class="outcome">${escapeHtml(trail.outcome)}</p>
+        <ol class="trail-steps">${steps}</ol>
+        <p class="progress">${doneCount} de ${trail.steps.length} aulas feitas</p>
+        <button class="button small" type="button" data-copy-trail="${trail.id}">Copiar plano da trilha</button>
+      </article>`;
+  }).join("");
+}
+
+function trailPlanText(trail) {
+  const lines = trail.steps.map(([topicId, focus], index) => {
+    const topic = topicById(topicId);
+    return `${index + 1}. ${topic ? topic.title : topicId} — ${focus}`;
+  });
+  return `Trilha: ${trail.title} (${trail.level})\nPara quem: ${trail.audience}\n${trail.description}\n${trail.outcome}\n\nAulas:\n${lines.join("\n")}`;
+}
+
+function renderVerbs() {
+  const select = $("#verbSelect");
+  if (!select.options.length) {
+    select.innerHTML = Object.entries(VERBS)
+      .map(([id, verb]) => `<option value="${id}">${escapeHtml(verb.label)}</option>`)
+      .join("");
+  }
+  const verb = VERBS[select.value || "falar"];
+  $("#verbTable").innerHTML = `
+    <thead><tr>
+      <th>Tempo</th><th>eu</th><th>você / ele / ela</th><th>nós</th><th>vocês / eles / elas</th>
+    </tr></thead>
+    <tbody>
+      ${verb.rows.map(([tense, hint, forms]) => `
+        <tr>
+          <th>${escapeHtml(tense)}<small>${escapeHtml(hint)}</small></th>
+          ${forms.map((form) => `<td>${escapeHtml(form)}</td>`).join("")}
+        </tr>`).join("")}
+    </tbody>`;
+}
+
 function renderChecklist() {
   $("#checklist").innerHTML = CHECKLIST.map((item, index) => `
     <label class="check-item">
@@ -319,6 +869,27 @@ document.addEventListener("click", (event) => {
     saveFavorites();
     renderCards();
   }
+
+  const copyTrailButton = event.target.closest("[data-copy-trail]");
+  if (copyTrailButton) {
+    const trail = TRAILS.find((item) => item.id === copyTrailButton.dataset.copyTrail);
+    if (trail) {
+      navigator.clipboard.writeText(trailPlanText(trail))
+        .then(() => { $("#trailFeedback").textContent = `Plano da trilha “${trail.title}” copiado.`; })
+        .catch(() => { $("#trailFeedback").textContent = "Não consegui copiar automaticamente neste navegador."; });
+    }
+  }
+});
+
+document.addEventListener("change", (event) => {
+  const stepCheckbox = event.target.closest("[data-trail-step]");
+  if (stepCheckbox) {
+    const key = stepCheckbox.dataset.trailStep;
+    stepCheckbox.checked ? state.trailDone.add(key) : state.trailDone.delete(key);
+    localStorage.setItem("tutorpt-trail-progress", JSON.stringify([...state.trailDone]));
+    renderTrails();
+  }
+  if (event.target.id === "verbSelect") renderVerbs();
 });
 
 ["searchInput", "categoryFilter", "levelFilter", "favoritesOnly"].forEach((id) => {
@@ -349,5 +920,8 @@ $("#resetChecklist").addEventListener("click", () => {
 });
 
 populateCategories();
+renderStats();
+renderTrails();
+renderVerbs();
 renderCards();
 renderChecklist();

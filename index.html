@@ -14,6 +14,8 @@
       <span><strong>TutorPT</strong><small>apoio ao tutor de português</small></span>
     </a>
     <nav aria-label="Navegação principal">
+      <a href="#trilhas">Trilhas</a>
+      <a href="#tempos">Tempos verbais</a>
       <a href="#biblioteca">Biblioteca</a>
       <a href="#aula">Aula de hoje</a>
       <a href="#metodo">Método</a>
@@ -27,9 +29,11 @@
         <h1>Explique o português do dia a dia sem travar.</h1>
         <p class="lead">Cartões prontos para a aula: a regra em linguagem simples, um roteiro curto em inglês para você falar, exemplos reais, o erro mais comum do aluno e uma prática de 2 minutos.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#biblioteca">Buscar um tema</a>
+          <a class="button primary" href="#trilhas">Escolher uma trilha</a>
+          <a class="button" href="#biblioteca">Buscar um tema</a>
           <button class="button" id="randomTopic" type="button">Tema surpresa para aquecer</button>
         </div>
+        <p id="heroStats" class="stats" aria-live="polite"></p>
       </div>
       <aside class="hero-card" aria-label="Exemplo rápido">
         <span class="tag">Exemplo · A1</span>
@@ -42,6 +46,40 @@
         </ul>
         <button class="text-button" data-open-topic="muito-muita" type="button">Abrir o cartão completo →</button>
       </aside>
+    </section>
+
+    <section id="trilhas" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Trilhas por objetivo</p>
+          <h2>Um caminho pronto para cada tipo de aluno</h2>
+          <p class="muted">Escolha pelo objetivo dele, siga a ordem das aulas e marque o que já trabalhou. Cada passo abre o cartão completo do tema.</p>
+        </div>
+      </div>
+      <div id="trails" class="trails"></div>
+      <p id="trailFeedback" class="muted" aria-live="polite"></p>
+    </section>
+
+    <section id="tempos" class="section">
+      <p class="eyebrow">Passado · presente · futuro</p>
+      <h2>Tempos verbais numa linha do tempo</h2>
+      <p class="muted">Mostre a linha do tempo, escolha um verbo e compare as formas lado a lado. Depois volte aos cartões de cada tempo para praticar com a vida do aluno.</p>
+      <div class="timeline" aria-label="Linha do tempo dos tempos verbais">
+        <span><strong>ontem</strong><small>fiz · fazia · estava fazendo</small></span>
+        <span><strong>hoje / sempre</strong><small>faço · estou fazendo</small></span>
+        <span><strong>amanhã</strong><small>vou fazer · farei</small></span>
+        <span><strong>se / desejo</strong><small>faria · espero que faça</small></span>
+      </div>
+      <div class="toolbar verb-toolbar">
+        <label>
+          <span>Verbo</span>
+          <select id="verbSelect"></select>
+        </label>
+        <p class="muted verb-note">Formas para eu · você/ele/ela · nós · vocês/eles/elas. Na conversa brasileira, “você” é a forma padrão de segunda pessoa.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="verb-table" id="verbTable"></table>
+      </div>
     </section>
 
     <section id="biblioteca" class="section">
